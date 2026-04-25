@@ -1,0 +1,205 @@
+
+
+
+
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="format-detection" content="telephone=no">
+    
+<title>Day 5: PATH</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=0.5">
+    <meta property="og:title" content="Alex's Enigmarch">
+    <meta property="og:description" content="Registration for this year's Alex&#x27;s Enigmarch is now open!">
+    <meta property="og:image" content="https://enigmarch.alexirpan.coFIXME">
+    <meta property="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <link rel="stylesheet" href="../static/css/skeleton.css">
+    <link rel="stylesheet" href="../static/css/base.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.touchswipe/1.6.19/jquery.touchSwipe.min.js"></script>
+    <script src="../jsi18n/index.html"></script>
+    <script src="../static/js/jquery.formset.js"></script>
+    <script src="../static/js/sorttable.js"></script>
+    <script src="../static/js/tray.js"></script>
+    <script src="../static/js/notify.js"></script>
+    <script src="../static/js/time.js"></script>
+    <link rel="icon" sizes="16x16 32x32 48x48 64x64" href="../static/images/favicon.ico" type="image/vnd.microsoft.icon">
+    
+<script>
+  /* FIXME */
+</script>
+
+</head>
+<body>
+    <a class="skip-to-main">Press enter to skip to main content.</a>
+    <nav class="top-navbar">
+        <span class="tray">
+            <div class="top-tabs">
+                <div class="top-team-actions">
+                    
+                    
+                </div>
+                <div class="site-nav">
+                    <a href="../index.html">
+                        Home
+                    </a>
+                    <a href="../about.html">
+                        About
+                    </a>
+                    
+                    
+                    <a class="selected-tab" href="../round/enigmarch.html">
+                        Puzzles
+                    </a>
+                    
+                    <a href="../teams.html">
+                        Teams
+                    </a>
+                    
+                    
+                    <a href="../wrapup.html">
+                        Wrap-Up
+                    </a>
+                    
+                </div>
+            </div>
+        </span>
+    </nav>
+    <script>
+    
+    
+    </script>
+    
+    <div class="top-more-actions">
+        
+
+<a href="../round/enigmarch.html" class="btn">Enigmarch 2026</a>
+
+
+
+
+<a href="../post-hunt-solve/day5.html" class="btn">Check your answer spoiler-free</a>
+
+
+<a href="https://enigmarch.alexirpan.com/solution/day5" class="btn">View solution</a>
+<a href="../stats/day5.html" class="btn">Stats</a>
+
+
+    </div>
+    <div class="content">
+        
+
+<h1>
+    Day 5: PATH
+    
+</h1>
+
+
+<p>You see a <a href="../static/puzzle_resources/day32/day5_jgraiogjawo.png">flyer</a> on the ground.</p>
+
+<p>During the hunt, the flyer would appear on solved puzzles, only appearing after Day 32 was unlocked. It is not part of the current puzzle.</p>
+
+<hr>
+
+
+<main class="puzzle-main clipboard-container">
+    
+
+    
+    <style>
+  :root {
+    --cell: 50px;
+  }
+  table {
+    border-collapse: collapse;
+  }
+  td {
+    width: var(--cell);
+    height: var(--cell);
+    min-width: var(--cell);
+    min-height: var(--cell);
+    box-sizing: border-box;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 0;
+  }
+
+  .top-grid td {
+    border: 2px solid;
+  }
+  .top-grid .top-clue {
+    border: none;
+  }
+  .top-grid .row-label {
+    border: none;
+    text-align: right;
+    padding-right: 8px;
+    font-size: 20px;
+    width: 30px;
+    min-width: 30px;
+  }
+  .top-grid .hdr {
+    height: 25px;
+    min-height: 25px;
+    font-weight: normal;
+    vertical-align: bottom;
+  }
+  .in-out {
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+  .bottom-grid {
+    margin-top: 30px;
+  }
+  .bottom-grid td {
+    border: 2px solid #000;
+    font-size: 18px;
+    font-weight: bold;
+  }
+  .alt { color: #0055aa; }
+</style>
+
+<p>Oh no, you don't know the way out!</p>
+<p>Draw a path from IN to OUT. The path may not cross itself, and can only turn 90 degrees at centers of squares
+Numbers outside the grid indicate the number of cells the path visits in that row or column.</p>
+<p>After you make it out, you'll want to see where you've been straight and true.</p>
+<table class="top-grid"><tr class="top-clue"><td class="hdr top-clue" style="width:30px;min-width:30px"></td><td class="hdr top-clue in-out">IN ↓</td><td class="hdr top-clue"></td><td class="hdr top-clue" style="font-weight:bold;font-size:20px">2</td><td class="hdr top-clue"></td><td class="hdr top-clue"></td><td class="hdr top-clue"></td></tr><tr><td class="row-label">1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="row-label">2</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="row-label">5</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="row-label">6</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="row-label"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="row-label">4</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="top-clue"></td><td class="top-clue"></td><td class="top-clue"></td><td class="top-clue"></td><td class="top-clue"></td><td class="top-clue"></td><td class="top-clue hdr in-out" style="vertical-align:top">OUT ↓</td></tr></table>
+<!-- Bottom 6×6 letter grid --><table class="top-grid"><tr><td class="top-clue"></td><td>W</td><td>O</td><td>W</td><td>T</td><td>H</td><td>I</td></tr><tr><td class="top-clue"></td><td>S</td><td>B</td><td>E</td><td>S</td><td>O</td><td>M</td></tr><tr><td class="top-clue"></td><td>E</td><td>T</td><td>H</td><td>I</td><td>N</td><td>G</td></tr><tr><td class="top-clue"></td><td>I</td><td>S</td><td>L</td><td>I</td><td>T</td><td>A</td></tr><tr><td class="top-clue"></td><td>N</td><td>D</td><td>E</td><td>D</td><td>G</td><td>Y</td></tr><tr><td class="top-clue"></td><td>L</td><td>O</td><td>L</td><td>B</td><td>R</td><td>B</td></tr><tr></tr></table>
+<p><button class="btn clipboard-button"></button></p>
+</main>
+
+<script src="../static/js/copyjack.js"></script>
+
+<link rel="stylesheet" href="https://tabascq.github.io/PuzzleJS/puzzlejs/puzzle.css"/>
+<link rel="stylesheet" href="https://tabascq.github.io/PuzzleJS/puzzlejs/puzzle-basic-colors.css"/>
+<script type="text/javascript" src="https://tabascq.github.io/PuzzleJS/puzzlejs/puzzle.js"></script>
+
+
+    </div>
+    
+    <script>
+        const skipToMainLink = document.querySelector("a.skip-to-main");
+        const mainContentElement = document.getElementsByTagName("main")?.item(0) || document.querySelector("div.content");
+        if (skipToMainLink && mainContentElement) {
+            const mainContentAnchor = document.createElement("a");
+            const anchorId = "main-content-anchor"
+            mainContentAnchor.className = anchorId;
+            mainContentAnchor.id = anchorId;
+            skipToMainLink.href = `#${anchorId}`;
+            mainContentElement.parentNode.insertBefore(mainContentAnchor, mainContentElement);
+        }
+    </script>
+    <footer>
+        Powered by <a href="https://github.com/galacticpuzzlehunt/gph-site">gph-site</a>
+    </footer>
+</body>
+</html>

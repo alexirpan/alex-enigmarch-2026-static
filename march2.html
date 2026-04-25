@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 2 - COLOR</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --border: #1e1e2e;
+    --text: #c8c8d4;
+    --text-dim: #6a6a7a;
+    --accent-r: #ff2244;
+    --accent-g: #22ff66;
+    --accent-b: #2266ff;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Mono', monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+  }
+
+  /* Ambient glow background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(255,34,68,0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 50%, rgba(34,102,255,0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 20%, rgba(34,255,102,0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .game-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    padding: 32px;
+  }
+
+  h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 2.2rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, var(--accent-r), var(--accent-g), var(--accent-b));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 20px rgba(255,34,68,0.2));
+  }
+
+  /* HUD - click counter & channel indicator */
+  .hud {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 28px;
+  }
+
+  .hud-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .hud-label {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--text-dim);
+  }
+
+  .hud-value {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+  }
+
+  .channel-r { color: var(--accent-r); text-shadow: 0 0 12px rgba(255,34,68,0.5); }
+  .channel-g { color: var(--accent-g); text-shadow: 0 0 12px rgba(34,255,102,0.5); }
+  .channel-b { color: var(--accent-b); text-shadow: 0 0 12px rgba(34,102,255,0.5); }
+
+  /* Grid */
+  .grid-wrapper {
+    position: relative;
+    padding: 3px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(255,34,68,0.15), rgba(34,255,102,0.15), rgba(34,102,255,0.15));
+  }
+
+  .grid {
+    display: grid;
+    gap: 3px;
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 3px;
+  }
+
+  .cell {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.2s ease;
+    border: 1px solid rgba(255,255,255,0.04);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cell:hover {
+    transform: scale(1.08);
+    z-index: 2;
+  }
+
+  .cell:active {
+    transform: scale(0.95);
+  }
+
+  /* Glow effect for bright cells */
+  .cell::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 12px;
+    opacity: 0.35;
+    pointer-events: none;
+    transition: background 0.2s ease, opacity 0.2s ease;
+  }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .control-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+  }
+
+  .control-group label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+  }
+
+  .control-group input, .control-group select {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    padding: 4px 8px;
+    border-radius: 4px;
+    width: 56px;
+    text-align: center;
+  }
+
+  .control-group select {
+    width: auto;
+    cursor: pointer;
+  }
+
+  button {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 22px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  button:hover {
+    background: var(--border);
+    border-color: var(--text-dim);
+  }
+
+  button.primary {
+    background: linear-gradient(135deg, rgba(255,34,68,0.15), rgba(34,102,255,0.15));
+    border-color: rgba(255,255,255,0.1);
+  }
+
+  button.primary:hover {
+    background: linear-gradient(135deg, rgba(255,34,68,0.25), rgba(34,102,255,0.25));
+  }
+
+  button:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .info {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    text-align: center;
+    line-height: 1.7;
+    max-width: 500px;
+  }
+
+  .win-banner {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.7);
+    z-index: 100;
+    animation: fadeIn 0.3s ease;
+    backdrop-filter: blur(8px);
+  }
+
+  .win-banner-inner {
+    text-align: center;
+    padding: 48px 64px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    animation: popIn 0.4s ease;
+  }
+
+  .win-banner h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, var(--accent-r), var(--accent-g), var(--accent-b));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .win-banner p { color: var(--text-dim); margin-bottom: 24px; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  .color-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+  }
+
+  .legend-swatch {
+    width: 18px; height: 18px;
+    border-radius: 3px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+</style>
+</head>
+<body>
+
+<div class="game-container">
+  <h1>Lights On</h1>
+
+  <div class="hud">
+    <div class="hud-item">
+      <span class="hud-label">Clicks</span>
+      <span class="hud-value" id="click-count">0</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">Channel</span>
+      <span class="hud-value" id="channel-display">R</span>
+    </div>
+  </div>
+
+  <div class="grid-wrapper">
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="controls">
+    <div class="control-group">
+      <label>Preset</label>
+      <select id="preset-select" onchange="newGame()">
+        <option value="black">Playground</option>
+        <option value="level-1">Example One</option>
+        <option value="level-2">Example Two</option>
+        <option value="level-a">Puzzle ???</option>
+        <option value="level-b">Puzzle ???</option>
+        <option value="level-c">Puzzle ???</option>
+      </select>
+    </div>
+    <button class="primary" onclick="newGame()">New Game</button>
+    <button onclick="resetGame()">Reset</button>
+    <button id="undo-btn" onclick="undo()" disabled>↩ Undo</button>
+    <button id="redo-btn" onclick="redo()" disabled>↪ Redo</button>
+  </div>
+
+  <div class="color-legend" id="color-legend"></div>
+
+  <div style="margin-top:16px; font-size:0.6rem; letter-spacing:2px; text-transform:uppercase; color:var(--text-dim);">
+    Mostly generated via LLM
+  </div>
+  <div style="margin-top:16px; font-size:0.6rem; letter-spacing:2px; text-transform:uppercase; color:var(--text-dim);">
+    Please do not view the source code.
+  </div>
+</div>
+
+<div class="win-banner" id="win-banner" style="display:none;">
+  <div class="win-banner-inner">
+    <h2>Lights On!</h2>
+    <p>Solved in <span id="win-clicks">0</span> clicks</p>
+    <button class="primary" onclick="closeWin()">Nice</button>
+  </div>
+</div>
+
+<script>
+// ========== CONFIGURATION ==========
+// Valid colors: R,G,B each 0 or 255 → 8 possible colors
+// Grid stored as array of [r, g, b] where each is 0 or 255
+
+let SIZE = 5;
+let grid = [];          // current state
+let initialGrid = [];   // for reset
+let clicks = 0;
+let channelIndex = 0;   // 0=R, 1=G, 2=B
+let history = [];        // stack of {grid, clicks, channelIndex} snapshots
+let redoStack = [];
+const CHANNELS = ['R', 'G', 'B'];
+const CHANNEL_CLASSES = ['channel-r', 'channel-g', 'channel-b'];
+
+function clampBinary(v) { return v ? 255 : 0; }
+
+function colorToCSS([r, g, b]) {
+  return `rgb(${r},${g},${b})`;
+}
+
+function colorGlow([r, g, b]) {
+  if (r + g + b === 0) return 'none';
+  return `0 0 16px rgba(${r},${g},${b},0.5), inset 0 0 12px rgba(${r},${g},${b},0.15)`;
+}
+
+// Toggle the given channel (xor 255)
+function toggleChannel(color, ch) {
+  const c = [...color];
+  c[ch] ^= 255;
+  return c;
+}
+
+// Generate initial configurations
+function generateGrid(preset) {
+  let g = [];
+  const WHITE = [255, 255, 255];
+  for (let i = 0; i < SIZE * SIZE; i++) g.push([0, 0, 0]);
+
+  switch (preset) {
+    case 'black':
+      for (let i = 0; i < SIZE * SIZE; i++) {
+        g[i] = [0, 0, 0];
+      }
+      break;
+    case 'level-1':
+      g = [
+          WHITE, WHITE, WHITE, [255, 255, 0], [255, 255, 0],
+          WHITE, WHITE, WHITE, [255, 0, 255], [0, 255, 0],
+          WHITE, WHITE, [255, 0, 255], [0, 0, 255], [0, 0, 255],
+          WHITE, WHITE, WHITE, [255, 0, 255], [0, 255, 255],
+          WHITE, WHITE, WHITE, WHITE, WHITE,
+      ];
+      break;
+    case 'level-2':
+      g = [
+          WHITE, WHITE, WHITE, WHITE, WHITE,
+          WHITE, WHITE, WHITE, WHITE, [255, 255, 0],
+          WHITE, WHITE, WHITE, [255, 255, 0], [0, 255, 0],
+          WHITE, WHITE, [255, 0, 255], [0, 255, 255], [0, 255, 0],
+          WHITE, [255, 0, 255], [255, 0, 255], [255, 0, 255], [0, 255, 255],
+      ];
+      break;
+    case 'level-a':
+      g = [
+          WHITE, [0, 255, 255], WHITE, WHITE, WHITE,
+          [0, 255, 255], [0, 255, 255], [0, 255, 255], WHITE, WHITE,
+          WHITE, [0, 255, 255], [255, 0, 255], WHITE, WHITE,
+          [255, 255, 0], [255, 0, 255], [255,0,255], [255,0,255], WHITE,
+          [255,255,0], [255,255,0], [255,0,255], WHITE, WHITE,
+      ];
+      break;
+    case 'level-b':
+      g = [
+          [0,0,255], [0,0,255], WHITE, [0,255,0], WHITE,
+          [0,0,255], WHITE, [255, 255, 0], [0,0,255], [0,0,0],
+          WHITE, [0,255,255], [0,0,0], WHITE, WHITE,
+          WHITE, WHITE, [0,255,255], [255, 0, 255], [255, 0, 0],
+          WHITE, WHITE, WHITE, WHITE, [255, 255, 0],
+      ];
+      break;
+    case 'level-c':
+      g = [
+          WHITE, WHITE, [0, 255, 255], [0, 0, 255], [0, 255, 255],
+          WHITE, WHITE, [255, 0, 255], [0, 0, 255], [255, 0, 0],
+          WHITE, WHITE, WHITE, [0,0,0], [255, 0,0],
+          [255, 255, 0], WHITE, [0, 255, 255], [0, 0, 255], [0,0,0],
+          [255, 255,0], [255,255,0], WHITE, [0,255,255], [255,0,255],
+      ];
+      break;
+  }
+  return g;
+}
+
+function deepCopy(g) { return g.map(c => [...c]); }
+
+function getNeighbors(idx) {
+  const r = Math.floor(idx / SIZE), c = idx % SIZE;
+  const neighbors = [idx];
+  if (r > 0) neighbors.push((r - 1) * SIZE + c);
+  if (r < SIZE - 1) neighbors.push((r + 1) * SIZE + c);
+  if (c > 0) neighbors.push(r * SIZE + (c - 1));
+  if (c < SIZE - 1) neighbors.push(r * SIZE + (c + 1));
+  return neighbors;
+}
+
+function handleClick(idx) {
+  history.push({ grid: deepCopy(grid), clicks, channelIndex });
+  redoStack = [];
+  const ch = channelIndex;
+  const neighbors = getNeighbors(idx);
+  for (const n of neighbors) {
+    grid[n] = toggleChannel(grid[n], ch);
+  }
+  clicks++;
+  channelIndex = (channelIndex + 1) % 3;
+  render();
+  checkWin();
+}
+
+function checkWin() {
+  const allOn = grid.every(([r, g, b]) => r === 255 && g === 255 && b === 255);
+  if (allOn) {
+    document.getElementById('win-clicks').textContent = clicks;
+    document.getElementById('win-banner').style.display = 'flex';
+  }
+}
+
+function undo() {
+  if (history.length === 0) return;
+  redoStack.push({ grid: deepCopy(grid), clicks, channelIndex });
+  const state = history.pop();
+  grid = state.grid;
+  clicks = state.clicks;
+  channelIndex = state.channelIndex;
+  closeWin();
+  render();
+}
+
+function redo() {
+  if (redoStack.length === 0) return;
+  history.push({ grid: deepCopy(grid), clicks, channelIndex });
+  const state = redoStack.pop();
+  grid = state.grid;
+  clicks = state.clicks;
+  channelIndex = state.channelIndex;
+  render();
+  checkWin();
+}
+
+function closeWin() {
+  document.getElementById('win-banner').style.display = 'none';
+}
+
+function render() {
+  const gridEl = document.getElementById('grid');
+  gridEl.style.gridTemplateColumns = `repeat(${SIZE}, 64px)`;
+
+  // Rebuild cells if count changed
+  if (gridEl.children.length !== SIZE * SIZE) {
+    gridEl.innerHTML = '';
+    for (let i = 0; i < SIZE * SIZE; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      cell.addEventListener('click', () => handleClick(i));
+      gridEl.appendChild(cell);
+    }
+  }
+
+  for (let i = 0; i < SIZE * SIZE; i++) {
+    const cell = gridEl.children[i];
+    const color = grid[i];
+    cell.style.backgroundColor = colorToCSS(color);
+    cell.style.boxShadow = colorGlow(color);
+  }
+
+  document.getElementById('click-count').textContent = clicks;
+  const chDisp = document.getElementById('channel-display');
+  chDisp.textContent = CHANNELS[channelIndex];
+  chDisp.className = 'hud-value ' + CHANNEL_CLASSES[channelIndex];
+  document.getElementById('undo-btn').disabled = history.length === 0;
+  document.getElementById('redo-btn').disabled = redoStack.length === 0;
+
+}
+
+function newGame() {
+  // SIZE = parseInt(document.getElementById('grid-size').value) || 5;
+  SIZE = 5;
+  const preset = document.getElementById('preset-select').value;
+  grid = generateGrid(preset);
+  initialGrid = deepCopy(grid);
+  clicks = 0;
+  channelIndex = 0;
+  history = [];
+  redoStack = [];
+  closeWin();
+  render();
+}
+
+function resetGame() {
+  grid = deepCopy(initialGrid);
+  clicks = 0;
+  channelIndex = 0;
+  history = [];
+  redoStack = [];
+  closeWin();
+  render();
+}
+
+/*
+// Build color legend
+(function buildLegend() {
+  const el = document.getElementById('color-legend');
+  for (let r = 0; r <= 1; r++)
+    for (let g = 0; g <= 1; g++)
+      for (let b = 0; b <= 1; b++) {
+        const swatch = document.createElement('div');
+        swatch.className = 'legend-swatch';
+        swatch.style.backgroundColor = `rgb(${r * 255},${g * 255},${b * 255})`;
+        if (r === 0 && g === 0 && b === 0) swatch.style.borderColor = 'rgba(255,255,255,0.2)';
+        el.appendChild(swatch);
+      }
+})();
+*/
+
+// Initialize
+newGame();
+</script>
+</body>
+</html>

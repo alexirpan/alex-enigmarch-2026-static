@@ -1,0 +1,278 @@
+
+
+
+
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="format-detection" content="telephone=no">
+    
+<title>Big Graph</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=0.5">
+    <meta property="og:title" content="Alex's Enigmarch">
+    <meta property="og:description" content="Registration for this year's Alex&#x27;s Enigmarch is now open!">
+    <meta property="og:image" content="https://enigmarch.alexirpan.coFIXME">
+    <meta property="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <link rel="stylesheet" href="static/css/skeleton.css">
+    <link rel="stylesheet" href="static/css/base.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.touchswipe/1.6.19/jquery.touchSwipe.min.js"></script>
+    <script src="jsi18n/index.html"></script>
+    <script src="static/js/jquery.formset.js"></script>
+    <script src="static/js/sorttable.js"></script>
+    <script src="static/js/tray.js"></script>
+    <script src="static/js/notify.js"></script>
+    <script src="static/js/time.js"></script>
+    <link rel="icon" sizes="16x16 32x32 48x48 64x64" href="static/images/favicon.ico" type="image/vnd.microsoft.icon">
+    
+<script>
+  /* FIXME */
+</script>
+
+</head>
+<body>
+    <a class="skip-to-main">Press enter to skip to main content.</a>
+    <nav class="top-navbar">
+        <span class="tray">
+            <div class="top-tabs">
+                <div class="top-team-actions">
+                    
+                    
+                </div>
+                <div class="site-nav">
+                    <a href="index.html">
+                        Home
+                    </a>
+                    <a href="about.html">
+                        About
+                    </a>
+                    
+                    
+                    <a href="round/enigmarch.html">
+                        Puzzles
+                    </a>
+                    
+                    <a href="teams.html">
+                        Teams
+                    </a>
+                    
+                    
+                    <a href="wrapup.html">
+                        Wrap-Up
+                    </a>
+                    
+                </div>
+            </div>
+        </span>
+    </nav>
+    <script>
+    
+    
+    </script>
+    
+    <div class="top-more-actions">
+        
+<a href="wrapup.html" class="btn">Back to wrap-up</a>
+
+    </div>
+    <div class="content">
+        
+<style>
+.tooltip-colored-circle {
+  /* echarts:util/format.ts */
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 4px;
+  height: 10px;
+  width: 10px;
+  border-radius: 10px;
+}
+</style>
+<div id="biggraph" style="min-height: 400px;"></div>
+
+<!-- heavily inspired by CTFd (via paradox puzzlehunt) -->
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.1.1/dist/echarts.min.js" integrity="sha256-Yhe8c0oOs2dPYVQKLAi1aBB9uhr7yMmh67ukoWBqDuU=" crossorigin="anonymous"></script>
+<script type="text/javascript">
+echarts.init(document.getElementById('biggraph')).setOption({
+  title: {
+    left: "center",
+    textStyle: { color: "white" },
+    text: "Top 30 Teams",
+  },
+  tooltip: {
+    trigger: "axis",
+    axisPointer: {
+      type: "cross"
+    }
+  },
+  legend: {
+    type: "scroll",
+    orient: "horizontal",
+    align: "left",
+    bottom: 35,
+    textStyle: { color: "white", overflow: "truncate", width: 70 },
+    pageTextStyle: { color: "white" },
+    data: [
+      
+        "Mathemagicians Answering Regularly Constructed Hunt\u002Dpuzzles",
+      
+        "Enigmatic Calendar of /r/PictureGame",
+      
+        "Thirty\u002Done Solves Before Interruption",
+      
+        "chat",
+      
+        "tamini",
+      
+        "pluru",
+      
+        "Titan\u0027s Relentless March",
+      
+        "ManyPinkHats",
+      
+        "God\u0027s Sleepiest Soldiers",
+      
+        "[URGENT] TAKE ACTION WITHIN 4 HOURS",
+      
+        "US Cyber Team",
+      
+        "no assist puz men",
+      
+        "ilikemaongus",
+      
+        "honkerino poggerino",
+      
+        "pfuzzy pfuffles",
+      
+        "Every New Idea Gives Mathemagical Advancement",
+      
+        "lambda",
+      
+        "🪀🦞🌮",
+      
+        "Quarantine Decrypters",
+      
+        "The Blob Wizards",
+      
+        "Amateur Hour",
+      
+        "bunni",
+      
+        "Affiliated High School of New Oriental Education",
+      
+        "mstang",
+      
+        "puzzledfrogs",
+      
+        "Time Vultures",
+      
+        "Obligate Spheroid",
+      
+        "Cylinder ExHibition",
+      
+        "StriketeamApril4️⃣",
+      
+        "给猫铲屎去了",
+      
+    ],
+  },
+  toolbox: {
+    feature: {
+      dataZoom: {
+        yAxisIndex: "none"
+      },
+      saveAsImage: {}
+    }
+  },
+  grid: {
+    containLabel: true
+  },
+  xAxis: [
+    {
+      type: "time",
+      boundaryGap: false,
+      data: []
+    }
+  ],
+  yAxis: [
+    {
+      type: "value"
+    }
+  ],
+  dataZoom: [
+    {
+      id: "dataZoomX",
+      type: "slider",
+      xAxisIndex: [0],
+      filterMode: "filter",
+      height: 20,
+      top: 35,
+      fillerColor: "rgba(233, 236, 241, 0.4)"
+    }
+  ],
+  tooltip: {
+    formatter: function(params) {
+      var teamName = params.seriesName;
+
+      var date = params.data[0];
+      var score = params.data[1];
+      var info = params.data[2];
+
+      // team name and color;
+      var div1 = document.createElement('div');
+      var span = document.createElement('span');
+      span.className = 'tooltip-colored-circle';
+      span.style.backgroundColor = params.color;
+      div1.appendChild(span);
+      div1.appendChild(document.createTextNode(teamName));
+
+      var div2 = document.createElement('div');
+      var sl = document.createElement('small');
+      sl.textContent = 'Solved: '
+      div2.appendChild(sl);
+      div2.appendChild(document.createTextNode(info));
+      var ns = document.createElement('strong');
+      ns.textContent = ' → ' + score;
+      div2.appendChild(ns);
+
+      var div3 = document.createElement('div');
+      div3.textContent = date.toLocaleString();
+
+      var div = document.createElement('div');
+      div.appendChild(div1);
+      div.appendChild(div2);
+      div.appendChild(div3);
+      return div.outerHTML;
+    },
+  },
+  series: [
+    { name: "Mathemagicians Answering Regularly Constructed Hunt\u002Dpuzzles", type: "line", itemStyle: { normal: { color: "hsl(123, 84%, 41%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941329994.343), 1, 'Day 1: SEASON', 0], [new Date(1775941388520.539), 2, 'Day 3: CENTER', 0], [new Date(1775942224048.019), 3, 'Day 2: COLOR', 0], [new Date(1775942272065.9202), 4, 'Day 5: PATH', 0], [new Date(1775942558401.767), 5, 'Day 4: HINT', 0], [new Date(1775943709726.774), 6, 'Day 8: MYSTERY', 0], [new Date(1775943888712.311), 7, 'Day 6: SOUND', 0], [new Date(1775944184284.145), 8, 'Day 9: WATER', 0], [new Date(1775944430162.617), 9, 'Day 10: BAND', 0], [new Date(1775944690587.995), 10, 'Day 11: PAST', 0], [new Date(1775944980367.85), 11, 'Day 7: WILD', 0], [new Date(1775945290222.179), 12, 'Day 13: KITCHEN', 0], [new Date(1775945480541.782), 13, 'Day 17: AIR', 0], [new Date(1775945633210.194), 14, 'Day 12: CONCRETE', 0], [new Date(1775945835792.722), 15, 'Day 14: PLACE', 0], [new Date(1775946356805.257), 16, 'Day 19: VISIT', 0], [new Date(1775947576040.0232), 17, 'Day 15: DOG', 0], [new Date(1775947767593.2961), 18, 'Day 23: MOVING', 0], [new Date(1775947902515.2039), 19, 'Day 24: COZY', 0], [new Date(1775948192689.548), 20, 'Day 25: FILE', 0], [new Date(1775948467251.2952), 21, 'Day 18: CLASSIC', 0], [new Date(1775948632108.5989), 22, 'Day 26: DIFFERENT', 0], [new Date(1775948747978.133), 23, 'Day 27: CUBE', 0], [new Date(1775949310915.339), 24, 'Day 29: DOWN', 0], [new Date(1775949531611.143), 25, 'Day 30: FILL', 0], [new Date(1775949668597.821), 26, 'Day 31: HOME', 0], [new Date(1775949866887.998), 27, 'Day 16: OUT', 0], [new Date(1775951105655.3599), 28, 'Day 32: ???', 1], [new Date(1775951853698.161), 29, 'Day 28: TOGETHER', 0], [new Date(1775952261587.5981), 30, 'Day 22: PLANET', 0], [new Date(1775953190372.895), 31, 'Day 21: WORDS', 0], [new Date(1775953895248.7048), 32, 'Day 20: CARD', 0], ], }, { name: "Enigmatic Calendar of /r/PictureGame", type: "line", itemStyle: { normal: { color: "hsl(272, 82%, 52%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941239447.4238), 1, 'Day 3: CENTER', 0], [new Date(1775941361374.957), 2, 'Day 1: SEASON', 0], [new Date(1775941862413.456), 3, 'Day 2: COLOR', 0], [new Date(1775942132945.908), 4, 'Day 5: PATH', 0], [new Date(1775942189140.07), 5, 'Day 6: SOUND', 0], [new Date(1775942234960.074), 6, 'Day 4: HINT', 0], [new Date(1775943419620.136), 7, 'Day 7: WILD', 0], [new Date(1775943820419.641), 8, 'Day 10: BAND', 0], [new Date(1775943901375.363), 9, 'Day 8: MYSTERY', 0], [new Date(1775944068550.21), 10, 'Day 11: PAST', 0], [new Date(1775944170106.201), 11, 'Day 9: WATER', 0], [new Date(1775944660510.138), 12, 'Day 13: KITCHEN', 0], [new Date(1775944864285.5151), 13, 'Day 14: PLACE', 0], [new Date(1775945112618.618), 14, 'Day 12: CONCRETE', 0], [new Date(1775946092572.639), 15, 'Day 15: DOG', 0], [new Date(1775946492522.397), 16, 'Day 17: AIR', 0], [new Date(1775947699875.701), 17, 'Day 18: CLASSIC', 0], [new Date(1775948200413.668), 18, 'Day 25: FILE', 0], [new Date(1775948304199.6492), 19, 'Day 16: OUT', 0], [new Date(1775948905514.585), 20, 'Day 24: COZY', 0], [new Date(1775948914183.365), 21, 'Day 26: DIFFERENT', 0], [new Date(1775949123859.326), 22, 'Day 29: DOWN', 0], [new Date(1775949221018.969), 23, 'Day 22: PLANET', 0], [new Date(1775949565683.604), 24, 'Day 30: FILL', 0], [new Date(1775949660804.04), 25, 'Day 31: HOME', 0], [new Date(1775949673691.706), 26, 'Day 28: TOGETHER', 0], [new Date(1775949853822.531), 27, 'Day 27: CUBE', 0], [new Date(1775950957295.776), 28, 'Day 21: WORDS', 0], [new Date(1775951378502.481), 29, 'Day 32: ???', 1], [new Date(1775953472280.853), 30, 'Day 19: VISIT', 0], [new Date(1775954039656.59), 31, 'Day 23: MOVING', 0], ], }, { name: "Thirty\u002Done Solves Before Interruption", type: "line", itemStyle: { normal: { color: "hsl(239, 91%, 43%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941296251.4902), 1, 'Day 3: CENTER', 0], [new Date(1775941337588.289), 2, 'Day 1: SEASON', 0], [new Date(1775941734301.6702), 3, 'Day 2: COLOR', 0], [new Date(1775941797810.065), 4, 'Day 4: HINT', 0], [new Date(1775941991223.298), 5, 'Day 5: PATH', 0], [new Date(1775942119124.022), 6, 'Day 6: SOUND', 0], [new Date(1775943138312.252), 7, 'Day 7: WILD', 0], [new Date(1775943668570.1611), 8, 'Day 8: MYSTERY', 0], [new Date(1775943756527.345), 9, 'Day 9: WATER', 0], [new Date(1775944186035.9458), 10, 'Day 11: PAST', 0], [new Date(1775944449414.673), 11, 'Day 10: BAND', 0], [new Date(1775944660933.014), 12, 'Day 13: KITCHEN', 0], [new Date(1775944681602.699), 13, 'Day 14: PLACE', 0], [new Date(1775944767850.862), 14, 'Day 12: CONCRETE', 0], [new Date(1775944973312.129), 15, 'Day 15: DOG', 0], [new Date(1775945590983.248), 16, 'Day 17: AIR', 0], [new Date(1775946824733.689), 17, 'Day 18: CLASSIC', 0], [new Date(1775947023729.07), 18, 'Day 21: WORDS', 0], [new Date(1775947954031.892), 19, 'Day 22: PLANET', 0], [new Date(1775947987147.938), 20, 'Day 23: MOVING', 0], [new Date(1775948060280.243), 21, 'Day 25: FILE', 0], [new Date(1775948421385.7852), 22, 'Day 24: COZY', 0], [new Date(1775948570104.223), 23, 'Day 26: DIFFERENT', 0], [new Date(1775948666022.605), 24, 'Day 19: VISIT', 0], [new Date(1775948707399.379), 25, 'Day 27: CUBE', 0], [new Date(1775949079522.9832), 26, 'Day 29: DOWN', 0], [new Date(1775949555804.2349), 27, 'Day 30: FILL', 0], [new Date(1775949665620.961), 28, 'Day 31: HOME', 0], [new Date(1775949891881.751), 29, 'Day 16: OUT', 0], [new Date(1775951076885.756), 30, 'Day 28: TOGETHER', 0], [new Date(1775951416538.433), 31, 'Day 32: ???', 1], [new Date(1775953384867.873), 32, 'Day 20: CARD', 0], ], }, { name: "chat", type: "line", itemStyle: { normal: { color: "hsl(296, 77%, 48%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941237480.259), 1, 'Day 3: CENTER', 0], [new Date(1775941338541.399), 2, 'Day 1: SEASON', 0], [new Date(1775941693850.6829), 3, 'Day 2: COLOR', 0], [new Date(1775941927468.7058), 4, 'Day 4: HINT', 0], [new Date(1775942198071.804), 5, 'Day 5: PATH', 0], [new Date(1775942211358.877), 6, 'Day 6: SOUND', 0], [new Date(1775943357961.937), 7, 'Day 9: WATER', 0], [new Date(1775943824452.5708), 8, 'Day 10: BAND', 0], [new Date(1775943961028.08), 9, 'Day 7: WILD', 0], [new Date(1775943976318.166), 10, 'Day 8: MYSTERY', 0], [new Date(1775944576423.1948), 11, 'Day 12: CONCRETE', 0], [new Date(1775944993946.883), 12, 'Day 13: KITCHEN', 0], [new Date(1775945052483.608), 13, 'Day 15: DOG', 0], [new Date(1775945191509.4531), 14, 'Day 14: PLACE', 0], [new Date(1775945482679.981), 15, 'Day 11: PAST', 0], [new Date(1775946322591.388), 16, 'Day 16: OUT', 0], [new Date(1775946525675.752), 17, 'Day 17: AIR', 0], [new Date(1775946888825.277), 18, 'Day 19: VISIT', 0], [new Date(1775947709916.276), 19, 'Day 23: MOVING', 0], [new Date(1775947819231.324), 20, 'Day 24: COZY', 0], [new Date(1775948013519.13), 21, 'Day 25: FILE', 0], [new Date(1775948497758.7349), 22, 'Day 26: DIFFERENT', 0], [new Date(1775949197631.354), 23, 'Day 18: CLASSIC', 0], [new Date(1775949583730.7961), 24, 'Day 30: FILL', 0], [new Date(1775949610569.8508), 25, 'Day 29: DOWN', 0], [new Date(1775949699809.4749), 26, 'Day 31: HOME', 0], [new Date(1775950402593.025), 27, 'Day 22: PLANET', 0], [new Date(1775951038238.74), 28, 'Day 27: CUBE', 0], [new Date(1775951715517.804), 29, 'Day 32: ???', 1], [new Date(1775953173535.885), 30, 'Day 20: CARD', 0], [new Date(1775954832463.522), 31, 'Day 21: WORDS', 0], [new Date(1775955314426.668), 32, 'Day 28: TOGETHER', 0], ], }, { name: "tamini", type: "line", itemStyle: { normal: { color: "hsl(132, 90%, 53%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941273947.374), 1, 'Day 3: CENTER', 0], [new Date(1775941499224.074), 2, 'Day 1: SEASON', 0], [new Date(1775941602932.224), 3, 'Day 4: HINT', 0], [new Date(1775941808322.201), 4, 'Day 2: COLOR', 0], [new Date(1775942240108.896), 5, 'Day 5: PATH', 0], [new Date(1775942270175.459), 6, 'Day 6: SOUND', 0], [new Date(1775943391934.3481), 7, 'Day 9: WATER', 0], [new Date(1775944099481.479), 8, 'Day 10: BAND', 0], [new Date(1775944408476.259), 9, 'Day 11: PAST', 0], [new Date(1775945044373.445), 10, 'Day 13: KITCHEN', 0], [new Date(1775945329902.359), 11, 'Day 12: CONCRETE', 0], [new Date(1775945445999.5178), 12, 'Day 8: MYSTERY', 0], [new Date(1775945563099.28), 13, 'Day 15: DOG', 0], [new Date(1775945918267.3818), 14, 'Day 14: PLACE', 0], [new Date(1775947501107.26), 15, 'Day 21: WORDS', 0], [new Date(1775947638522.633), 16, 'Day 24: COZY', 0], [new Date(1775948982160.978), 17, 'Day 26: DIFFERENT', 0], [new Date(1775949238897.858), 18, 'Day 29: DOWN', 0], [new Date(1775950070295.806), 19, 'Day 30: FILL', 0], [new Date(1775950176553.102), 20, 'Day 31: HOME', 0], [new Date(1775950228032.123), 21, 'Day 17: AIR', 0], [new Date(1775951368945.786), 22, 'Day 19: VISIT', 0], [new Date(1775951537688.958), 23, 'Day 18: CLASSIC', 0], [new Date(1775951690217.745), 24, 'Day 25: FILE', 0], [new Date(1775951969763.559), 25, 'Day 16: OUT', 0], [new Date(1775952054266.167), 26, 'Day 32: ???', 1], [new Date(1775952504728.518), 27, 'Day 27: CUBE', 0], [new Date(1775952662868.775), 28, 'Day 28: TOGETHER', 0], [new Date(1775952797885.376), 29, 'Day 23: MOVING', 0], [new Date(1775952998194.245), 30, 'Day 20: CARD', 0], [new Date(1775954218481.069), 31, 'Day 7: WILD', 0], [new Date(1775955475074.568), 32, 'Day 22: PLANET', 0], ], }, { name: "pluru", type: "line", itemStyle: { normal: { color: "hsl(148, 82%, 50%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941246727.967), 1, 'Day 3: CENTER', 0], [new Date(1775942235146.459), 2, 'Day 4: HINT', 0], [new Date(1775942366713.034), 3, 'Day 6: SOUND', 0], [new Date(1775942892226.85), 4, 'Day 5: PATH', 0], [new Date(1775944441726.371), 5, 'Day 10: BAND', 0], [new Date(1775944744408.655), 6, 'Day 11: PAST', 0], [new Date(1775945454642.168), 7, 'Day 12: CONCRETE', 0], [new Date(1775945726467.9739), 8, 'Day 14: PLACE', 0], [new Date(1775945949727.704), 9, 'Day 1: SEASON', 0], [new Date(1775946353308.653), 10, 'Day 17: AIR', 0], [new Date(1775948083974.633), 11, 'Day 25: FILE', 0], [new Date(1775948093826.625), 12, 'Day 19: VISIT', 0], [new Date(1775948193513.939), 13, 'Day 18: CLASSIC', 0], [new Date(1775948427974.27), 14, 'Day 24: COZY', 0], [new Date(1775948941000.927), 15, 'Day 26: DIFFERENT', 0], [new Date(1775949166062.501), 16, 'Day 29: DOWN', 0], [new Date(1775949764000.253), 17, 'Day 30: FILL', 0], [new Date(1775949917740.206), 18, 'Day 31: HOME', 0], [new Date(1775950414999.0498), 19, 'Day 8: MYSTERY', 0], [new Date(1775950469231.3188), 20, 'Day 23: MOVING', 0], [new Date(1775952269885.133), 21, 'Day 21: WORDS', 0], [new Date(1775952336149.465), 22, 'Day 32: ???', 1], [new Date(1775952366942.96), 23, 'Day 2: COLOR', 0], [new Date(1775952795096.2578), 24, 'Day 9: WATER', 0], [new Date(1775953590584.781), 25, 'Day 15: DOG', 0], [new Date(1775954615830.851), 26, 'Day 13: KITCHEN', 0], [new Date(1775954844283.0542), 27, 'Day 28: TOGETHER', 0], [new Date(1775955423740.886), 28, 'Day 27: CUBE', 0], ], }, { name: "Titan\u0027s Relentless March", type: "line", itemStyle: { normal: { color: "hsl(246, 91%, 50%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941249109.997), 1, 'Day 3: CENTER', 0], [new Date(1775941506135.987), 2, 'Day 1: SEASON', 0], [new Date(1775941697391.1729), 3, 'Day 2: COLOR', 0], [new Date(1775941834041.6711), 4, 'Day 4: HINT', 0], [new Date(1775942023998.11), 5, 'Day 5: PATH', 0], [new Date(1775942135008.6191), 6, 'Day 6: SOUND', 0], [new Date(1775943247069.774), 7, 'Day 7: WILD', 0], [new Date(1775943594043.086), 8, 'Day 10: BAND', 0], [new Date(1775944030048.431), 9, 'Day 11: PAST', 0], [new Date(1775944057782.4421), 10, 'Day 8: MYSTERY', 0], [new Date(1775944724511.015), 11, 'Day 14: PLACE', 0], [new Date(1775945010027.611), 12, 'Day 9: WATER', 0], [new Date(1775945069870.47), 13, 'Day 15: DOG', 0], [new Date(1775945434329.3108), 14, 'Day 13: KITCHEN', 0], [new Date(1775945581630.172), 15, 'Day 12: CONCRETE', 0], [new Date(1775945830847.6108), 16, 'Day 17: AIR', 0], [new Date(1775947011629.046), 17, 'Day 21: WORDS', 0], [new Date(1775947263741.59), 18, 'Day 19: VISIT', 0], [new Date(1775947592570.331), 19, 'Day 23: MOVING', 0], [new Date(1775947899332.5132), 20, 'Day 18: CLASSIC', 0], [new Date(1775948153578.027), 21, 'Day 25: FILE', 0], [new Date(1775948506693.0781), 22, 'Day 26: DIFFERENT', 0], [new Date(1775948929255.682), 23, 'Day 24: COZY', 0], [new Date(1775949115075.5999), 24, 'Day 29: DOWN', 0], [new Date(1775949288856.869), 25, 'Day 28: TOGETHER', 0], [new Date(1775949475377.979), 26, 'Day 30: FILL', 0], [new Date(1775949831409.184), 27, 'Day 31: HOME', 0], [new Date(1775952465895.24), 28, 'Day 32: ???', 1], [new Date(1775952837848.1172), 29, 'Day 16: OUT', 0], [new Date(1775953330951.916), 30, 'Day 22: PLANET', 0], [new Date(1775953550034.7842), 31, 'Day 27: CUBE', 0], [new Date(1775954559143.669), 32, 'Day 20: CARD', 0], ], }, { name: "ManyPinkHats", type: "line", itemStyle: { normal: { color: "hsl(189, 98%, 52%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941385102.794), 1, 'Day 3: CENTER', 0], [new Date(1775941778417.5342), 2, 'Day 2: COLOR', 0], [new Date(1775941857890.765), 3, 'Day 1: SEASON', 0], [new Date(1775942238130.941), 4, 'Day 5: PATH', 0], [new Date(1775942277658.931), 5, 'Day 6: SOUND', 0], [new Date(1775943351384.146), 6, 'Day 9: WATER', 0], [new Date(1775944103149.958), 7, 'Day 11: PAST', 0], [new Date(1775945151725.081), 8, 'Day 14: PLACE', 0], [new Date(1775945418010.576), 9, 'Day 15: DOG', 0], [new Date(1775946341789.327), 10, 'Day 17: AIR', 0], [new Date(1775946677370.5461), 11, 'Day 19: VISIT', 0], [new Date(1775947369255.116), 12, 'Day 4: HINT', 0], [new Date(1775947847091.3), 13, 'Day 8: MYSTERY', 0], [new Date(1775948758786.012), 14, 'Day 12: CONCRETE', 0], [new Date(1775949162716.155), 15, 'Day 23: MOVING', 0], [new Date(1775949367120.554), 16, 'Day 24: COZY', 0], [new Date(1775949552523.052), 17, 'Day 25: FILE', 0], [new Date(1775949907039.268), 18, 'Day 30: FILL', 0], [new Date(1775950375452.023), 19, 'Day 26: DIFFERENT', 0], [new Date(1775950431054.242), 20, 'Day 29: DOWN', 0], [new Date(1775951530734.3308), 21, 'Day 31: HOME', 0], [new Date(1775952521428.983), 22, 'Day 32: ???', 1], [new Date(1775955140722.259), 23, 'Day 18: CLASSIC', 0], [new Date(1775955268611.9028), 24, 'Day 10: BAND', 0], [new Date(1775955493159.313), 25, 'Day 28: TOGETHER', 0], ], }, { name: "God\u0027s Sleepiest Soldiers", type: "line", itemStyle: { normal: { color: "hsl(45, 94%, 52%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941255757.901), 1, 'Day 3: CENTER', 0], [new Date(1775942671750.997), 2, 'Day 5: PATH', 0], [new Date(1775944469876.7742), 3, 'Day 8: MYSTERY', 0], [new Date(1775944707315.4941), 4, 'Day 10: BAND', 0], [new Date(1775945182917.551), 5, 'Day 13: KITCHEN', 0], [new Date(1775945391140.736), 6, 'Day 15: DOG', 0], [new Date(1775946347305.351), 7, 'Day 17: AIR', 0], [new Date(1775947695847.51), 8, 'Day 18: CLASSIC', 0], [new Date(1775949289532.106), 9, 'Day 29: DOWN', 0], [new Date(1775949320533.928), 10, 'Day 26: DIFFERENT', 0], [new Date(1775949897878.938), 11, 'Day 30: FILL', 0], [new Date(1775949946854.902), 12, 'Day 31: HOME', 0], [new Date(1775951530494.6711), 13, 'Day 12: CONCRETE', 0], [new Date(1775951854879.414), 14, 'Day 21: WORDS', 0], [new Date(1775952462197.998), 15, 'Day 25: FILE', 0], [new Date(1775952575018.063), 16, 'Day 32: ???', 1], [new Date(1775952926032.5051), 17, 'Day 9: WATER', 0], [new Date(1775954220109.021), 18, 'Day 20: CARD', 0], [new Date(1775955181653.7148), 19, 'Day 6: SOUND', 0], [new Date(1775955354296.114), 20, 'Day 24: COZY', 0], ], }, { name: "[URGENT] TAKE ACTION WITHIN 4 HOURS", type: "line", itemStyle: { normal: { color: "hsl(102, 96%, 43%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941424279.102), 1, 'Day 3: CENTER', 0], [new Date(1775941559007.8162), 2, 'Day 1: SEASON', 0], [new Date(1775942249489.645), 3, 'Day 5: PATH', 0], [new Date(1775942998601.839), 4, 'Day 4: HINT', 0], [new Date(1775943795415.318), 5, 'Day 9: WATER', 0], [new Date(1775943895685.8872), 6, 'Day 2: COLOR', 0], [new Date(1775944133149.793), 7, 'Day 6: SOUND', 0], [new Date(1775944362159.366), 8, 'Day 8: MYSTERY', 0], [new Date(1775944943521.5708), 9, 'Day 14: PLACE', 0], [new Date(1775946699920.654), 10, 'Day 17: AIR', 0], [new Date(1775947556590.946), 11, 'Day 11: PAST', 0], [new Date(1775947944543.329), 12, 'Day 24: COZY', 0], [new Date(1775948173818.034), 13, 'Day 25: FILE', 0], [new Date(1775948643205.3188), 14, 'Day 26: DIFFERENT', 0], [new Date(1775948710152.146), 15, 'Day 15: DOG', 0], [new Date(1775949040760.415), 16, 'Day 10: BAND', 0], [new Date(1775949357242.469), 17, 'Day 18: CLASSIC', 0], [new Date(1775949643344.9), 18, 'Day 30: FILL', 0], [new Date(1775949835544.824), 19, 'Day 31: HOME', 0], [new Date(1775949914686.637), 20, 'Day 29: DOWN', 0], [new Date(1775950079580.046), 21, 'Day 27: CUBE', 0], [new Date(1775951059438.718), 22, 'Day 13: KITCHEN', 0], [new Date(1775952620989.4321), 23, 'Day 32: ???', 1], [new Date(1775953182543.187), 24, 'Day 28: TOGETHER', 0], [new Date(1775953229073.9019), 25, 'Day 19: VISIT', 0], [new Date(1775953961138.623), 26, 'Day 23: MOVING', 0], [new Date(1775954464724.8572), 27, 'Day 21: WORDS', 0], ], }, { name: "US Cyber Team", type: "line", itemStyle: { normal: { color: "hsl(174, 93%, 51%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941394723.769), 1, 'Day 3: CENTER', 0], [new Date(1775941677814.3562), 2, 'Day 1: SEASON', 0], [new Date(1775942241723.0378), 3, 'Day 2: COLOR', 0], [new Date(1775942400245.0981), 4, 'Day 5: PATH', 0], [new Date(1775942652577.527), 5, 'Day 6: SOUND', 0], [new Date(1775943656666.166), 6, 'Day 8: MYSTERY', 0], [new Date(1775944026521.331), 7, 'Day 10: BAND', 0], [new Date(1775944609950.616), 8, 'Day 12: CONCRETE', 0], [new Date(1775945177297.868), 9, 'Day 15: DOG', 0], [new Date(1775945506243.5242), 10, 'Day 14: PLACE', 0], [new Date(1775946187912.424), 11, 'Day 17: AIR', 0], [new Date(1775947902826.88), 12, 'Day 18: CLASSIC', 0], [new Date(1775948076765.658), 13, 'Day 25: FILE', 0], [new Date(1775948594429.939), 14, 'Day 24: COZY', 0], [new Date(1775949560494.2031), 15, 'Day 23: MOVING', 0], [new Date(1775949662551.727), 16, 'Day 26: DIFFERENT', 0], [new Date(1775950117192.5508), 17, 'Day 30: FILL', 0], [new Date(1775950359882.449), 18, 'Day 31: HOME', 0], [new Date(1775951288753.529), 19, 'Day 11: PAST', 0], [new Date(1775953104508.556), 20, 'Day 32: ???', 1], ], }, { name: "no assist puz men", type: "line", itemStyle: { normal: { color: "hsl(211, 91%, 44%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941214310.579), 1, 'Day 3: CENTER', 0], [new Date(1775941463594.826), 2, 'Day 1: SEASON', 0], [new Date(1775941965723.339), 3, 'Day 4: HINT', 0], [new Date(1775942075000.7751), 4, 'Day 5: PATH', 0], [new Date(1775942214326.604), 5, 'Day 6: SOUND', 0], [new Date(1775943423228.432), 6, 'Day 7: WILD', 0], [new Date(1775943630481.251), 7, 'Day 2: COLOR', 0], [new Date(1775943874697.9111), 8, 'Day 10: BAND', 0], [new Date(1775944209090.6392), 9, 'Day 11: PAST', 0], [new Date(1775944802960.65), 10, 'Day 14: PLACE', 0], [new Date(1775944869899.15), 11, 'Day 15: DOG', 0], [new Date(1775945633824.358), 12, 'Day 16: OUT', 0], [new Date(1775945896954.063), 13, 'Day 12: CONCRETE', 0], [new Date(1775946084265.039), 14, 'Day 17: AIR', 0], [new Date(1775946632054.531), 15, 'Day 19: VISIT', 0], [new Date(1775947158133.562), 16, 'Day 18: CLASSIC', 0], [new Date(1775947631765.136), 17, 'Day 9: WATER', 0], [new Date(1775948207940.639), 18, 'Day 25: FILE', 0], [new Date(1775948327446.114), 19, 'Day 24: COZY', 0], [new Date(1775948581706.405), 20, 'Day 26: DIFFERENT', 0], [new Date(1775948679105.0552), 21, 'Day 27: CUBE', 0], [new Date(1775949297807.545), 22, 'Day 29: DOWN', 0], [new Date(1775949488388.684), 23, 'Day 30: FILL', 0], [new Date(1775949659558.154), 24, 'Day 31: HOME', 0], [new Date(1775949940972.514), 25, 'Day 28: TOGETHER', 0], [new Date(1775951336612.494), 26, 'Day 23: MOVING', 0], [new Date(1775951604987.731), 27, 'Day 13: KITCHEN', 0], [new Date(1775952001210.997), 28, 'Day 8: MYSTERY', 0], [new Date(1775953249587.606), 29, 'Day 32: ???', 1], [new Date(1775954816748.834), 30, 'Day 21: WORDS', 0], ], }, { name: "ilikemaongus", type: "line", itemStyle: { normal: { color: "hsl(282, 96%, 58%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941327921.467), 1, 'Day 1: SEASON', 0], [new Date(1775941480347.02), 2, 'Day 3: CENTER', 0], [new Date(1775941688144.5862), 3, 'Day 4: HINT', 0], [new Date(1775942188876.303), 4, 'Day 5: PATH', 0], [new Date(1775942288118.212), 5, 'Day 6: SOUND', 0], [new Date(1775943632188.701), 6, 'Day 9: WATER', 0], [new Date(1775943961289.682), 7, 'Day 10: BAND', 0], [new Date(1775945275762.199), 8, 'Day 14: PLACE', 0], [new Date(1775945432949.145), 9, 'Day 15: DOG', 0], [new Date(1775947617901.696), 10, 'Day 18: CLASSIC', 0], [new Date(1775948438237.531), 11, 'Day 25: FILE', 0], [new Date(1775948858028.2458), 12, 'Day 26: DIFFERENT', 0], [new Date(1775949242503.741), 13, 'Day 29: DOWN', 0], [new Date(1775949317770.353), 14, 'Day 27: CUBE', 0], [new Date(1775949526742.562), 15, 'Day 30: FILL', 0], [new Date(1775950220626.409), 16, 'Day 31: HOME', 0], [new Date(1775950408426.614), 17, 'Day 2: COLOR', 0], [new Date(1775953343875.552), 18, 'Day 17: AIR', 0], [new Date(1775954496101.854), 19, 'Day 22: PLANET', 0], [new Date(1775954597175.987), 20, 'Day 32: ???', 1], ], }, { name: "honkerino poggerino", type: "line", itemStyle: { normal: { color: "hsl(15, 82%, 42%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941428823.3892), 1, 'Day 3: CENTER', 0], [new Date(1775941656770.322), 2, 'Day 1: SEASON', 0], [new Date(1775942259896.502), 3, 'Day 4: HINT', 0], [new Date(1775942381050.678), 4, 'Day 5: PATH', 0], [new Date(1775944014018.826), 5, 'Day 8: MYSTERY', 0], [new Date(1775944230724.1), 6, 'Day 9: WATER', 0], [new Date(1775944557435.397), 7, 'Day 10: BAND', 0], [new Date(1775944835685.4229), 8, 'Day 12: CONCRETE', 0], [new Date(1775945112636.967), 9, 'Day 14: PLACE', 0], [new Date(1775945378284.21), 10, 'Day 6: SOUND', 0], [new Date(1775946504028.295), 11, 'Day 11: PAST', 0], [new Date(1775946873620.6218), 12, 'Day 15: DOG', 0], [new Date(1775946880703.94), 13, 'Day 17: AIR', 0], [new Date(1775948841218.2268), 14, 'Day 23: MOVING', 0], [new Date(1775949118227.193), 15, 'Day 25: FILE', 0], [new Date(1775949271697.846), 16, 'Day 18: CLASSIC', 0], [new Date(1775949812550.59), 17, 'Day 26: DIFFERENT', 0], [new Date(1775950107558.126), 18, 'Day 29: DOWN', 0], [new Date(1775950206523.931), 19, 'Day 30: FILL', 0], [new Date(1775950267962.406), 20, 'Day 31: HOME', 0], [new Date(1775951384619.951), 21, 'Day 13: KITCHEN', 0], [new Date(1775952105403.7012), 22, 'Day 7: WILD', 0], [new Date(1775952203545.694), 23, 'Day 24: COZY', 0], [new Date(1775954753253.0889), 24, 'Day 32: ???', 1], [new Date(1775955457924.999), 25, 'Day 28: TOGETHER', 0], ], }, { name: "pfuzzy pfuffles", type: "line", itemStyle: { normal: { color: "hsl(105, 78%, 44%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941230605.8901), 1, 'Day 3: CENTER', 0], [new Date(1775941608853.565), 2, 'Day 1: SEASON', 0], [new Date(1775942509300.719), 3, 'Day 2: COLOR', 0], [new Date(1775942842387.9248), 4, 'Day 5: PATH', 0], [new Date(1775945026791.6082), 5, 'Day 6: SOUND', 0], [new Date(1775945092833.8252), 6, 'Day 15: DOG', 0], [new Date(1775945706809.833), 7, 'Day 14: PLACE', 0], [new Date(1775945733637.29), 8, 'Day 8: MYSTERY', 0], [new Date(1775946862051.152), 9, 'Day 17: AIR', 0], [new Date(1775948148895.649), 10, 'Day 11: PAST', 0], [new Date(1775948563329.269), 11, 'Day 25: FILE', 0], [new Date(1775949014843.3162), 12, 'Day 26: DIFFERENT', 0], [new Date(1775949026880.428), 13, 'Day 24: COZY', 0], [new Date(1775949145359.597), 14, 'Day 29: DOWN', 0], [new Date(1775949259878.761), 15, 'Day 10: BAND', 0], [new Date(1775949564696.386), 16, 'Day 21: WORDS', 0], [new Date(1775949676730.85), 17, 'Day 31: HOME', 0], [new Date(1775950513565.666), 18, 'Day 28: TOGETHER', 0], [new Date(1775950809602.4102), 19, 'Day 12: CONCRETE', 0], [new Date(1775951107847.713), 20, 'Day 13: KITCHEN', 0], [new Date(1775951473160.0981), 21, 'Day 30: FILL', 0], [new Date(1775951603835.341), 22, 'Day 9: WATER', 0], [new Date(1775953252134.202), 23, 'Day 19: VISIT', 0], [new Date(1775954770771.361), 24, 'Day 32: ???', 1], ], }, { name: "Every New Idea Gives Mathemagical Advancement", type: "line", itemStyle: { normal: { color: "hsl(237, 93%, 45%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941476623.6702), 1, 'Day 1: SEASON', 0], [new Date(1775941560739.1802), 2, 'Day 3: CENTER', 0], [new Date(1775941926774.662), 3, 'Day 2: COLOR', 0], [new Date(1775942514443.958), 4, 'Day 6: SOUND', 0], [new Date(1775942596500.196), 5, 'Day 5: PATH', 0], [new Date(1775943392568.406), 6, 'Day 8: MYSTERY', 0], [new Date(1775944210626.8152), 7, 'Day 9: WATER', 0], [new Date(1775944276349.68), 8, 'Day 10: BAND', 0], [new Date(1775945149957.9202), 9, 'Day 15: DOG', 0], [new Date(1775945220428.634), 10, 'Day 12: CONCRETE', 0], [new Date(1775945724087.453), 11, 'Day 11: PAST', 0], [new Date(1775946892289.737), 12, 'Day 17: AIR', 0], [new Date(1775947182094.78), 13, 'Day 18: CLASSIC', 0], [new Date(1775948355118.572), 14, 'Day 24: COZY', 0], [new Date(1775948411336.086), 15, 'Day 25: FILE', 0], [new Date(1775949176849.0132), 16, 'Day 26: DIFFERENT', 0], [new Date(1775949572416.897), 17, 'Day 30: FILL', 0], [new Date(1775949821709.358), 18, 'Day 31: HOME', 0], [new Date(1775949996676.434), 19, 'Day 29: DOWN', 0], [new Date(1775951271136.242), 20, 'Day 14: PLACE', 0], [new Date(1775951562325.8582), 21, 'Day 27: CUBE', 0], [new Date(1775953308726.095), 22, 'Day 19: VISIT', 0], [new Date(1775954354083.438), 23, 'Day 21: WORDS', 0], [new Date(1775954820023.407), 24, 'Day 32: ???', 1], ], }, { name: "lambda", type: "line", itemStyle: { normal: { color: "hsl(159, 93%, 50%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941230199.131), 1, 'Day 3: CENTER', 0], [new Date(1775942168411.747), 2, 'Day 2: COLOR', 0], [new Date(1775942198801.494), 3, 'Day 1: SEASON', 0], [new Date(1775942393913.876), 4, 'Day 5: PATH', 0], [new Date(1775942676817.3062), 5, 'Day 4: HINT', 0], [new Date(1775943131080.136), 6, 'Day 6: SOUND', 0], [new Date(1775944093640.278), 7, 'Day 10: BAND', 0], [new Date(1775944965686.359), 8, 'Day 14: PLACE', 0], [new Date(1775945422149.606), 9, 'Day 15: DOG', 0], [new Date(1775945549753.4248), 10, 'Day 12: CONCRETE', 0], [new Date(1775947777967.9812), 11, 'Day 24: COZY', 0], [new Date(1775947923748.042), 12, 'Day 8: MYSTERY', 0], [new Date(1775948095779.044), 13, 'Day 23: MOVING', 0], [new Date(1775948594497.106), 14, 'Day 25: FILE', 0], [new Date(1775949052952.193), 15, 'Day 29: DOWN', 0], [new Date(1775949704726.86), 16, 'Day 31: HOME', 0], [new Date(1775950102257.4338), 17, 'Day 17: AIR', 0], [new Date(1775950231294.01), 18, 'Day 30: FILL', 0], [new Date(1775951658057.7969), 19, 'Day 7: WILD', 0], [new Date(1775952070943.532), 20, 'Day 11: PAST', 0], [new Date(1775955078156.049), 21, 'Day 32: ???', 1], ], }, { name: "🪀🦞🌮", type: "line", itemStyle: { normal: { color: "hsl(312, 81%, 55%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941338977.8098), 1, 'Day 3: CENTER', 0], [new Date(1775941626719.147), 2, 'Day 2: COLOR', 0], [new Date(1775941965774.532), 3, 'Day 5: PATH', 0], [new Date(1775942130370.527), 4, 'Day 6: SOUND', 0], [new Date(1775942253385.614), 5, 'Day 4: HINT', 0], [new Date(1775943326348.234), 6, 'Day 9: WATER', 0], [new Date(1775945194607.864), 7, 'Day 15: DOG', 0], [new Date(1775946245167.074), 8, 'Day 17: AIR', 0], [new Date(1775949025618.239), 9, 'Day 25: FILE', 0], [new Date(1775949279253.642), 10, 'Day 26: DIFFERENT', 0], [new Date(1775949504800.1821), 11, 'Day 23: MOVING', 0], [new Date(1775949520687.177), 12, 'Day 30: FILL', 0], [new Date(1775949713429.6328), 13, 'Day 31: HOME', 0], [new Date(1775949782444.22), 14, 'Day 29: DOWN', 0], [new Date(1775949862944.299), 15, 'Day 14: PLACE', 0], [new Date(1775951652181.193), 16, 'Day 8: MYSTERY', 0], [new Date(1775952145307.399), 17, 'Day 28: TOGETHER', 0], [new Date(1775952414975.527), 18, 'Day 11: PAST', 0], [new Date(1775952885791.975), 19, 'Day 27: CUBE', 0], [new Date(1775953088304.271), 20, 'Day 24: COZY', 0], [new Date(1775953197808.716), 21, 'Day 12: CONCRETE', 0], [new Date(1775954037855.753), 22, 'Day 19: VISIT', 0], [new Date(1775954908235.795), 23, 'Day 16: OUT', 0], [new Date(1775955266899.7349), 24, 'Day 18: CLASSIC', 0], ], }, { name: "Quarantine Decrypters", type: "line", itemStyle: { normal: { color: "hsl(59, 89%, 44%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941274863.154), 1, 'Day 3: CENTER', 0], [new Date(1775941542114.1492), 2, 'Day 1: SEASON', 0], [new Date(1775941851272.735), 3, 'Day 4: HINT', 0], [new Date(1775942129625.9512), 4, 'Day 5: PATH', 0], [new Date(1775943860318.5579), 5, 'Day 9: WATER', 0], [new Date(1775944699682.1711), 6, 'Day 10: BAND', 0], [new Date(1775946469895.484), 7, 'Day 17: AIR', 0], [new Date(1775946891742.31), 8, 'Day 8: MYSTERY', 0], [new Date(1775947569249.571), 9, 'Day 18: CLASSIC', 0], [new Date(1775948310765.9668), 10, 'Day 25: FILE', 0], [new Date(1775948871007.852), 11, 'Day 21: WORDS', 0], [new Date(1775948892384.706), 12, 'Day 26: DIFFERENT', 0], [new Date(1775949029367.2231), 13, 'Day 6: SOUND', 0], [new Date(1775949239803.03), 14, 'Day 29: DOWN', 0], [new Date(1775949544944.7131), 15, 'Day 15: DOG', 0], [new Date(1775949845481.452), 16, 'Day 30: FILL', 0], [new Date(1775950915361.795), 17, 'Day 14: PLACE', 0], [new Date(1775951227419.168), 18, 'Day 31: HOME', 0], [new Date(1775951978700.782), 19, 'Day 7: WILD', 0], [new Date(1775952169788.94), 20, 'Day 27: CUBE', 0], [new Date(1775952503246.616), 21, 'Day 13: KITCHEN', 0], [new Date(1775953226037.38), 22, 'Day 23: MOVING', 0], [new Date(1775953719107.1929), 23, 'Day 24: COZY', 0], ], }, { name: "The Blob Wizards", type: "line", itemStyle: { normal: { color: "hsl(348, 86%, 57%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941324063.207), 1, 'Day 3: CENTER', 0], [new Date(1775941744549.044), 2, 'Day 1: SEASON', 0], [new Date(1775942176495.842), 3, 'Day 5: PATH', 0], [new Date(1775942579315.238), 4, 'Day 2: COLOR', 0], [new Date(1775942751985.367), 5, 'Day 6: SOUND', 0], [new Date(1775943374347.347), 6, 'Day 9: WATER', 0], [new Date(1775943668972.555), 7, 'Day 8: MYSTERY', 0], [new Date(1775944196372.7478), 8, 'Day 10: BAND', 0], [new Date(1775944940732.0508), 9, 'Day 14: PLACE', 0], [new Date(1775945297604.876), 10, 'Day 11: PAST', 0], [new Date(1775945892925.594), 11, 'Day 17: AIR', 0], [new Date(1775947396610.827), 12, 'Day 18: CLASSIC', 0], [new Date(1775948030479.668), 13, 'Day 24: COZY', 0], [new Date(1775948852445.933), 14, 'Day 25: FILE', 0], [new Date(1775949490933.4531), 15, 'Day 26: DIFFERENT', 0], [new Date(1775950385205.231), 16, 'Day 31: HOME', 0], [new Date(1775950770920.728), 17, 'Day 30: FILL', 0], [new Date(1775950979548.812), 18, 'Day 29: DOWN', 0], [new Date(1775952592626.587), 19, 'Day 21: WORDS', 0], [new Date(1775953264578.441), 20, 'Day 27: CUBE', 0], [new Date(1775953341984.987), 21, 'Day 15: DOG', 0], [new Date(1775954161266.9539), 22, 'Day 23: MOVING', 0], [new Date(1775955272302.5652), 23, 'Day 7: WILD', 0], ], }, { name: "Amateur Hour", type: "line", itemStyle: { normal: { color: "hsl(209, 91%, 41%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941352418.0652), 1, 'Day 1: SEASON', 0], [new Date(1775941396184.289), 2, 'Day 3: CENTER', 0], [new Date(1775941679770.0168), 3, 'Day 4: HINT', 0], [new Date(1775942211474.26), 4, 'Day 5: PATH', 0], [new Date(1775942271728.066), 5, 'Day 6: SOUND', 0], [new Date(1775943875056.4722), 6, 'Day 10: BAND', 0], [new Date(1775944681775.948), 7, 'Day 11: PAST', 0], [new Date(1775947805213.1692), 8, 'Day 17: AIR', 0], [new Date(1775947862480.112), 9, 'Day 24: COZY', 0], [new Date(1775948178476.064), 10, 'Day 25: FILE', 0], [new Date(1775948413851.105), 11, 'Day 7: WILD', 0], [new Date(1775948746836.171), 12, 'Day 27: CUBE', 0], [new Date(1775949766789.663), 13, 'Day 31: HOME', 0], [new Date(1775949834084.793), 14, 'Day 30: FILL', 0], [new Date(1775950202801.5708), 15, 'Day 29: DOWN', 0], [new Date(1775950421409.785), 16, 'Day 26: DIFFERENT', 0], [new Date(1775950750586.2852), 17, 'Day 15: DOG', 0], [new Date(1775951252420.5881), 18, 'Day 14: PLACE', 0], [new Date(1775951538122.487), 19, 'Day 12: CONCRETE', 0], [new Date(1775952875090.476), 20, 'Day 23: MOVING', 0], [new Date(1775953867664.749), 21, 'Day 8: MYSTERY', 0], [new Date(1775954384252.1711), 22, 'Day 13: KITCHEN', 0], ], }, { name: "bunni", type: "line", itemStyle: { normal: { color: "hsl(150, 99%, 53%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941275920.65), 1, 'Day 3: CENTER', 0], [new Date(1775941636554.842), 2, 'Day 1: SEASON', 0], [new Date(1775942603114.989), 3, 'Day 5: PATH', 0], [new Date(1775942844186.878), 4, 'Day 6: SOUND', 0], [new Date(1775943880971.513), 5, 'Day 7: WILD', 0], [new Date(1775944435461.178), 6, 'Day 11: PAST', 0], [new Date(1775944788542.927), 7, 'Day 14: PLACE', 0], [new Date(1775945122151.0662), 8, 'Day 13: KITCHEN', 0], [new Date(1775945245994.6138), 9, 'Day 15: DOG', 0], [new Date(1775947672861.76), 10, 'Day 17: AIR', 0], [new Date(1775948596463.303), 11, 'Day 18: CLASSIC', 0], [new Date(1775949070605.135), 12, 'Day 25: FILE', 0], [new Date(1775950564350.621), 13, 'Day 9: WATER', 0], [new Date(1775950745808.255), 14, 'Day 24: COZY', 0], [new Date(1775950988909.673), 15, 'Day 12: CONCRETE', 0], [new Date(1775951212037.6091), 16, 'Day 26: DIFFERENT', 0], [new Date(1775951439627.79), 17, 'Day 23: MOVING', 0], [new Date(1775952095278.999), 18, 'Day 31: HOME', 0], [new Date(1775952396052.072), 19, 'Day 30: FILL', 0], [new Date(1775953316098.2612), 20, 'Day 29: DOWN', 0], [new Date(1775953672105.714), 21, 'Day 10: BAND', 0], ], }, { name: "Affiliated High School of New Oriental Education", type: "line", itemStyle: { normal: { color: "hsl(330, 88%, 44%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941250447.0388), 1, 'Day 3: CENTER', 0], [new Date(1775942234188.8918), 2, 'Day 2: COLOR', 0], [new Date(1775942625983.501), 3, 'Day 5: PATH', 0], [new Date(1775943286325.256), 4, 'Day 1: SEASON', 0], [new Date(1775944042251.2551), 5, 'Day 10: BAND', 0], [new Date(1775944096098.1719), 6, 'Day 8: MYSTERY', 0], [new Date(1775944445552.339), 7, 'Day 9: WATER', 0], [new Date(1775946429059.02), 8, 'Day 14: PLACE', 0], [new Date(1775948439115.4138), 9, 'Day 11: PAST', 0], [new Date(1775949415554.041), 10, 'Day 26: DIFFERENT', 0], [new Date(1775949495246.871), 11, 'Day 25: FILE', 0], [new Date(1775949684882.206), 12, 'Day 31: HOME', 0], [new Date(1775949769415.802), 13, 'Day 30: FILL', 0], [new Date(1775950777255.3452), 14, 'Day 15: DOG', 0], [new Date(1775951266357.975), 15, 'Day 17: AIR', 0], [new Date(1775951274541.565), 16, 'Day 13: KITCHEN', 0], [new Date(1775951642835.9958), 17, 'Day 28: TOGETHER', 0], [new Date(1775952060675.537), 18, 'Day 21: WORDS', 0], [new Date(1775953016117.763), 19, 'Day 29: DOWN', 0], [new Date(1775953201123.708), 20, 'Day 18: CLASSIC', 0], ], }, { name: "mstang", type: "line", itemStyle: { normal: { color: "hsl(140, 94%, 45%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941342972.6082), 1, 'Day 1: SEASON', 0], [new Date(1775941450320.77), 2, 'Day 3: CENTER', 0], [new Date(1775941642307.037), 3, 'Day 4: HINT', 0], [new Date(1775942282492.528), 4, 'Day 5: PATH', 0], [new Date(1775942395015.746), 5, 'Day 6: SOUND', 0], [new Date(1775943303838.403), 6, 'Day 8: MYSTERY', 0], [new Date(1775943600078.317), 7, 'Day 9: WATER', 0], [new Date(1775944319090.219), 8, 'Day 10: BAND', 0], [new Date(1775944727412.7551), 9, 'Day 12: CONCRETE', 0], [new Date(1775945376779.255), 10, 'Day 14: PLACE', 0], [new Date(1775946476055.0972), 11, 'Day 17: AIR', 0], [new Date(1775946762447.305), 12, 'Day 15: DOG', 0], [new Date(1775948528545.7039), 13, 'Day 26: DIFFERENT', 0], [new Date(1775948638633.943), 14, 'Day 27: CUBE', 0], [new Date(1775948817983.6162), 15, 'Day 25: FILE', 0], [new Date(1775949078780.09), 16, 'Day 24: COZY', 0], [new Date(1775949518025.5808), 17, 'Day 29: DOWN', 0], [new Date(1775949807474.2488), 18, 'Day 30: FILL', 0], [new Date(1775949891480.9712), 19, 'Day 31: HOME', 0], [new Date(1775953928484.486), 20, 'Day 18: CLASSIC', 0], ], }, { name: "puzzledfrogs", type: "line", itemStyle: { normal: { color: "hsl(273, 80%, 57%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941672802.393), 1, 'Day 1: SEASON', 0], [new Date(1775942187444.176), 2, 'Day 3: CENTER', 0], [new Date(1775943362498.034), 3, 'Day 4: HINT', 0], [new Date(1775945450844.592), 4, 'Day 5: PATH', 0], [new Date(1775946297167.98), 5, 'Day 11: PAST', 0], [new Date(1775948158616.8188), 6, 'Day 13: KITCHEN', 0], [new Date(1775949051953.383), 7, 'Day 17: AIR', 0], [new Date(1775950103840.778), 8, 'Day 22: PLANET', 0], [new Date(1775951350284.159), 9, 'Day 8: MYSTERY', 0], [new Date(1775951556845.354), 10, 'Day 18: CLASSIC', 0], [new Date(1775951867673.678), 11, 'Day 31: HOME', 0], [new Date(1775952284966.1208), 12, 'Day 23: MOVING', 0], [new Date(1775952535287.438), 13, 'Day 25: FILE', 0], [new Date(1775954220126.8), 14, 'Day 10: BAND', 0], [new Date(1775954459589.691), 15, 'Day 30: FILL', 0], [new Date(1775954601907.552), 16, 'Day 26: DIFFERENT', 0], [new Date(1775954884727.234), 17, 'Day 29: DOWN', 0], [new Date(1775955104295.1812), 18, 'Day 24: COZY', 0], [new Date(1775955433644.578), 19, 'Day 15: DOG', 0], ], }, { name: "Time Vultures", type: "line", itemStyle: { normal: { color: "hsl(165, 77%, 49%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941391217.894), 1, 'Day 3: CENTER', 0], [new Date(1775941511911.584), 2, 'Day 1: SEASON', 0], [new Date(1775942991625.3792), 3, 'Day 5: PATH', 0], [new Date(1775943817428.258), 4, 'Day 8: MYSTERY', 0], [new Date(1775944335798.795), 5, 'Day 11: PAST', 0], [new Date(1775944854624.544), 6, 'Day 12: CONCRETE', 0], [new Date(1775945219211.229), 7, 'Day 14: PLACE', 0], [new Date(1775945981137.723), 8, 'Day 17: AIR', 0], [new Date(1775946604903.582), 9, 'Day 6: SOUND', 0], [new Date(1775948001150.794), 10, 'Day 18: CLASSIC', 0], [new Date(1775948601175.8271), 11, 'Day 24: COZY', 0], [new Date(1775948870047.514), 12, 'Day 25: FILE', 0], [new Date(1775949249828.561), 13, 'Day 29: DOWN', 0], [new Date(1775949441404.081), 14, 'Day 26: DIFFERENT', 0], [new Date(1775949609441.712), 15, 'Day 30: FILL', 0], [new Date(1775949885409.132), 16, 'Day 31: HOME', 0], [new Date(1775951303986.6582), 17, 'Day 10: BAND', 0], [new Date(1775953210440.114), 18, 'Day 22: PLANET', 0], ], }, { name: "Obligate Spheroid", type: "line", itemStyle: { normal: { color: "hsl(103, 93%, 57%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941538157.031), 1, 'Day 3: CENTER', 0], [new Date(1775941688841.922), 2, 'Day 1: SEASON', 0], [new Date(1775942083824.0), 3, 'Day 2: COLOR', 0], [new Date(1775943415861.5352), 4, 'Day 5: PATH', 0], [new Date(1775943493967.198), 5, 'Day 6: SOUND', 0], [new Date(1775945971589.577), 6, 'Day 4: HINT', 0], [new Date(1775946647239.389), 7, 'Day 10: BAND', 0], [new Date(1775947007584.754), 8, 'Day 8: MYSTERY', 0], [new Date(1775948618865.846), 9, 'Day 11: PAST', 0], [new Date(1775949178942.194), 10, 'Day 12: CONCRETE', 0], [new Date(1775949898466.865), 11, 'Day 13: KITCHEN', 0], [new Date(1775951024392.38), 12, 'Day 14: PLACE', 0], [new Date(1775951291397.882), 13, 'Day 17: AIR', 0], [new Date(1775951386998.3708), 14, 'Day 15: DOG', 0], [new Date(1775953554684.875), 15, 'Day 19: VISIT', 0], [new Date(1775954329061.541), 16, 'Day 25: FILE', 0], [new Date(1775955447399.909), 17, 'Day 26: DIFFERENT', 0], [new Date(1775955498362.478), 18, 'Day 29: DOWN', 0], ], }, { name: "Cylinder ExHibition", type: "line", itemStyle: { normal: { color: "hsl(89, 91%, 43%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941451096.06), 1, 'Day 3: CENTER', 0], [new Date(1775941871245.79), 2, 'Day 4: HINT', 0], [new Date(1775942164192.433), 3, 'Day 1: SEASON', 0], [new Date(1775942322691.102), 4, 'Day 6: SOUND', 0], [new Date(1775942953340.672), 5, 'Day 5: PATH', 0], [new Date(1775943226573.615), 6, 'Day 8: MYSTERY', 0], [new Date(1775944140587.921), 7, 'Day 10: BAND', 0], [new Date(1775944462541.903), 8, 'Day 11: PAST', 0], [new Date(1775945590827.856), 9, 'Day 15: DOG', 0], [new Date(1775946061973.5142), 10, 'Day 17: AIR', 0], [new Date(1775948213126.772), 11, 'Day 25: FILE', 0], [new Date(1775948853560.814), 12, 'Day 27: CUBE', 0], [new Date(1775949637392.8052), 13, 'Day 30: FILL', 0], [new Date(1775951806150.813), 14, 'Day 12: CONCRETE', 0], [new Date(1775952756072.289), 15, 'Day 31: HOME', 0], [new Date(1775953476655.5679), 16, 'Day 2: COLOR', 0], [new Date(1775953830185.483), 17, 'Day 29: DOWN', 0], ], }, { name: "StriketeamApril4️⃣", type: "line", itemStyle: { normal: { color: "hsl(113, 93%, 51%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941924698.793), 1, 'Day 3: CENTER', 0], [new Date(1775942572131.0378), 2, 'Day 5: PATH', 0], [new Date(1775942736740.958), 3, 'Day 6: SOUND', 0], [new Date(1775943249030.6858), 4, 'Day 8: MYSTERY', 0], [new Date(1775944001153.002), 5, 'Day 10: BAND', 0], [new Date(1775944792153.117), 6, 'Day 11: PAST', 0], [new Date(1775945793159.462), 7, 'Day 13: KITCHEN', 0], [new Date(1775946446710.223), 8, 'Day 17: AIR', 0], [new Date(1775948330421.213), 9, 'Day 24: COZY', 0], [new Date(1775949684480.556), 10, 'Day 30: FILL', 0], [new Date(1775949866439.363), 11, 'Day 31: HOME', 0], [new Date(1775951458549.376), 12, 'Day 18: CLASSIC', 0], [new Date(1775953183605.398), 13, 'Day 14: PLACE', 0], [new Date(1775953633285.1428), 14, 'Day 1: SEASON', 0], [new Date(1775953824568.69), 15, 'Day 15: DOG', 0], [new Date(1775954250087.3762), 16, 'Day 27: CUBE', 0], [new Date(1775955306523.9119), 17, 'Day 4: HINT', 0], ], }, { name: "给猫铲屎去了", type: "line", itemStyle: { normal: { color: "hsl(225, 99%, 44%)", } }, symbolSize: function(data) { return data[3] ? 10 : 4; }, data: [ [new Date(1775941269969.1729), 1, 'Day 3: CENTER', 0], [new Date(1775941361651.744), 2, 'Day 1: SEASON', 0], [new Date(1775942281320.8362), 3, 'Day 6: SOUND', 0], [new Date(1775942424086.3782), 4, 'Day 2: COLOR', 0], [new Date(1775942570848.5972), 5, 'Day 5: PATH', 0], [new Date(1775943444471.332), 6, 'Day 8: MYSTERY', 0], [new Date(1775945320809.7798), 7, 'Day 15: DOG', 0], [new Date(1775946197648.802), 8, 'Day 14: PLACE', 0], [new Date(1775946321716.635), 9, 'Day 17: AIR', 0], [new Date(1775948683039.8), 10, 'Day 24: COZY', 0], [new Date(1775949337554.975), 11, 'Day 25: FILE', 0], [new Date(1775950144408.999), 12, 'Day 31: HOME', 0], [new Date(1775951708297.105), 13, 'Day 30: FILL', 0], [new Date(1775951911285.079), 14, 'Day 29: DOWN', 0], [new Date(1775952392003.372), 15, 'Day 12: CONCRETE', 0], [new Date(1775952478632.7158), 16, 'Day 26: DIFFERENT', 0], ], },
+  ],
+});
+</script>
+
+    </div>
+    
+    <script>
+        const skipToMainLink = document.querySelector("a.skip-to-main");
+        const mainContentElement = document.getElementsByTagName("main")?.item(0) || document.querySelector("div.content");
+        if (skipToMainLink && mainContentElement) {
+            const mainContentAnchor = document.createElement("a");
+            const anchorId = "main-content-anchor"
+            mainContentAnchor.className = anchorId;
+            mainContentAnchor.id = anchorId;
+            skipToMainLink.href = `#${anchorId}`;
+            mainContentElement.parentNode.insertBefore(mainContentAnchor, mainContentElement);
+        }
+    </script>
+    <footer>
+        Powered by <a href="https://github.com/galacticpuzzlehunt/gph-site">gph-site</a>
+    </footer>
+</body>
+</html>

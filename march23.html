@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 23 - MOVING</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #fff;
+    color: #000;
+    font-family: 'JetBrains Mono', monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  h1 {
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .viewer {
+    position: relative;
+    width: min(92vw, 860px);
+    border: 1px solid #000;
+    overflow: hidden;
+  }
+
+  .strip-row {
+    position: relative;
+    width: 100%;
+    height: 28px;
+    overflow: hidden;
+    background: #fff;
+    touch-action: none;
+  }
+
+  #botRow { border-top: 1px solid #000; }
+
+  .strip-row svg {
+    display: block;
+    width: 100%;
+    height: 56px;
+    position: absolute;
+    left: 0;
+  }
+
+  #topRow svg { top: 0; }
+  #botRow svg { top: -28px; }
+
+  .viewer.paused { cursor: grab; }
+  .viewer.dragging { cursor: grabbing; }
+
+  .strip-row::before,
+  .strip-row::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 50px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .strip-row::before { left: 0; background: linear-gradient(to right, #fff, transparent); }
+  .strip-row::after  { right: 0; background: linear-gradient(to left, #fff, transparent); }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .controls button {
+    background: #fff;
+    border: 1px solid #000;
+    color: #000;
+    width: 38px; height: 38px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+    font-size: 1rem;
+  }
+  .controls button:hover {
+    background: #eee;
+  }
+  .controls button.active {
+    background: #000;
+    color: #fff;
+  }
+
+  .time-group {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-left: 0.6rem;
+  }
+  .time-group label {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .time-group input {
+    background: #fff;
+    border: 1px solid #000;
+    color: #000;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    width: 80px;
+    padding: 0.4rem 0.5rem;
+    text-align: center;
+    outline: none;
+  }
+  .time-group input:focus { border-width: 2px; }
+
+  .drag-hint {
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+    margin-top: 0.6rem;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="viewer" id="viewer">
+  <div class="strip-row" id="topRow">
+    <svg id="topSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <div class="strip-row" id="botRow">
+    <svg id="botSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+</div>
+
+<div class="controls">
+  <button id="btnDec" title="t − 1">◀</button>
+  <button id="btnPlay" title="Play / Pause" class="active">⏸</button>
+  <button id="btnInc" title="t + 1">▶</button>
+  <div class="time-group">
+    <label style="font-size: 2rem">Time =</label>
+    <input type="text" id="timeInput" value="0">
+  </div>
+</div>
+
+<div class="drag-hint" id="dragHint">Drag to pan</div>
+
+<script>
+const BOT_PERIOD = 100;
+const CELL_PX = 50;
+const BOT_PER_PX = BOT_PERIOD * CELL_PX;
+
+const clues = [
+  { text: "Two weeks",                     a: 0,  b: 19 },
+  { text: "Fruit whose color is in name",  a: 12, b: 39 },
+  { text: "Emitted by uranium",            a: 24, b: 59 },
+  { text: "Minotaur's home",               a: 36, b: 83 },
+  { text: "Changeling queen",              a: 48, b: 7  },
+  { text: "Paddington's favorite",         a: 60, b: 26 },
+  { text: "Orientation",                   a: 72, b: 49 },
+  { text: "Pretty",                        a: 84, b: 69 },
+  { text: "Celery or spinach",             a: 96, b: 88 },
+];
+
+const VB_H = 56, TEXT_Y = VB_H / 2, FONT_SIZE = 18, MARGIN = 400;
+const ns = 'http://www.w3.org/2000/svg';
+
+const topSvg = document.getElementById('topSvg');
+const botSvg = document.getElementById('botSvg');
+const viewer = document.getElementById('viewer');
+
+function setAttr(el, o) { for (const [k,v] of Object.entries(o)) el.setAttribute(k,v); }
+
+function initSvg(svg) {
+  svg.innerHTML = '';
+  const g = document.createElementNS(ns, 'g');
+  svg.appendChild(g);
+  return g;
+}
+
+const topG = initSvg(topSvg);
+const botG = initSvg(botSvg);
+
+let dragOffset = 0;
+let dragging = false, dragStartX = 0, dragStartOffset = 0;
+
+function renderTop(vpW) {
+  topSvg.setAttribute('viewBox', `0 0 ${vpW} ${VB_H}`);
+  topG.innerHTML = '';
+  const topPeriodPx = BOT_PERIOD * CELL_PX;
+  const camX = dragOffset;
+
+  for (const clue of clues) {
+    const cellPos = clue.a;
+    const startK = Math.floor((camX - MARGIN - cellPos * CELL_PX) / topPeriodPx);
+    const endK = Math.ceil((camX + vpW + MARGIN - cellPos * CELL_PX) / topPeriodPx);
+    for (let k = startK; k <= endK; k++) {
+      const worldX = (cellPos + k * BOT_PERIOD) * CELL_PX;
+      const screenX = worldX - camX;
+      if (screenX > -MARGIN && screenX < vpW + MARGIN) {
+        const txt = document.createElementNS(ns, 'text');
+        setAttr(txt, {
+          x: String(screenX), y: String(TEXT_Y),
+          'dominant-baseline': 'central',
+          'font-family': "'JetBrains Mono', 'Courier New', monospace",
+          'font-weight': 'bold',
+          'font-size': String(FONT_SIZE),
+          fill: '#000',
+        });
+        txt.textContent = clue.text;
+        topG.appendChild(txt);
+      }
+    }
+  }
+}
+
+function renderBot(vpW, t) {
+  botSvg.setAttribute('viewBox', `0 0 ${vpW} ${VB_H}`);
+  botG.innerHTML = '';
+  const camX = t * CELL_PX + dragOffset;
+
+  for (const clue of clues) {
+    const cellPos = clue.b;
+    const startK = Math.floor((camX - MARGIN - cellPos * CELL_PX) / BOT_PER_PX);
+    const endK = Math.ceil((camX + vpW + MARGIN - cellPos * CELL_PX) / BOT_PER_PX);
+    for (let k = startK; k <= endK; k++) {
+      const worldX = (cellPos + k * BOT_PERIOD) * CELL_PX;
+      const screenX = worldX - camX;
+      if (screenX > -MARGIN && screenX < vpW + MARGIN) {
+        const txt = document.createElementNS(ns, 'text');
+        setAttr(txt, {
+          x: String(screenX), y: String(TEXT_Y),
+          'dominant-baseline': 'central',
+          'font-family': "'JetBrains Mono', 'Courier New', monospace",
+          'font-weight': 'bold',
+          'font-size': String(FONT_SIZE),
+          fill: '#000',
+        });
+        txt.textContent = clue.text;
+        botG.appendChild(txt);
+      }
+    }
+  }
+}
+
+function renderFrame(t) {
+  const vpW = topSvg.parentElement.clientWidth;
+  renderTop(vpW);
+  renderBot(vpW, t);
+}
+
+// -- Drag handling --
+function onPointerDown(e) {
+  dragging = true;
+  dragStartX = e.clientX;
+  dragStartOffset = dragOffset;
+  viewer.classList.add('dragging');
+  viewer.setPointerCapture(e.pointerId);
+  e.preventDefault();
+}
+
+function onPointerMove(e) {
+  if (!dragging) return;
+  dragOffset = dragStartOffset - (e.clientX - dragStartX);
+  renderFrame(t);
+  e.preventDefault();
+}
+
+function onPointerUp(e) {
+  if (!dragging) return;
+  viewer.classList.remove('dragging');
+  dragging = false;
+}
+
+viewer.addEventListener('pointerdown', onPointerDown);
+document.addEventListener('pointermove', onPointerMove);
+document.addEventListener('pointerup', onPointerUp);
+viewer.addEventListener('selectstart', e => { if (dragging) e.preventDefault(); });
+
+// -- Animation --
+let t = 0, speed = 1, playing = true, lastTs = null;
+
+const timeInput = document.getElementById('timeInput');
+const btnPlay = document.getElementById('btnPlay');
+
+function updatePlayState() {
+  btnPlay.textContent = playing ? '⏸' : '▶';
+  btnPlay.classList.toggle('active', playing);
+  viewer.classList.toggle('paused', !playing);
+}
+
+function updateTimeDisplay() {
+  timeInput.value = Math.round(t);
+}
+
+function tick(ts) {
+  if (lastTs === null) lastTs = ts;
+  const dt = (ts - lastTs) / 1000;
+  lastTs = ts;
+  if (playing) {
+    t += speed * dt;
+    updateTimeDisplay();
+  }
+  renderFrame(t.toFixed(2));
+  requestAnimationFrame(tick);
+}
+
+btnPlay.addEventListener('click', () => {
+  playing = !playing;
+  if (playing) { dragOffset = 0; }
+  updatePlayState();
+});
+
+document.getElementById('btnDec').addEventListener('click', () => {
+  t = Math.round(t) - 1;
+  updateTimeDisplay();
+  renderFrame(Math.round(t));
+});
+
+document.getElementById('btnInc').addEventListener('click', () => {
+  t = Math.round(t) + 1;
+  updateTimeDisplay();
+  renderFrame(Math.round(t));
+});
+
+function applyTimeInput() {
+  const val = parseFloat(timeInput.value);
+  if (!isNaN(val)) { t = val; renderFrame(Math.round(t)); }
+}
+timeInput.addEventListener('keydown', e => { if (e.key === 'Enter') { applyTimeInput(); timeInput.blur(); } });
+timeInput.addEventListener('change', applyTimeInput);
+
+updatePlayState();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

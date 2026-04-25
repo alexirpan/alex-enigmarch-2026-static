@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: #f5f3ee;
+    color: #2c2c2a;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.35rem;
+  }
+
+  .page-header p {
+    font-size: 0.85rem;
+    color: #888780;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border: none;
+  }
+
+  .btn-check { background: #2c2c2a; color: #fff; }
+  .btn-check:hover { background: #444441; }
+  .btn-check:active { transform: scale(0.97); }
+  .btn-check:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .btn-reset {
+    background: transparent;
+    color: #888780;
+    border: 1px solid #d3d1c7;
+  }
+  .btn-reset:hover { background: #e8e6df; }
+
+  .result-badge {
+    padding: 6px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: none;
+  }
+  .result-badge.show { display: inline-block; }
+  .result-badge.correct { background: #E1F5EE; color: #0F6E56; }
+  .result-badge.wrong { background: #FCEBEB; color: #A32D2D; }
+  .result-badge.error { background: #FAEEDA; color: #854F0B; }
+
+  .grid-container {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto;
+  }
+
+  .grid-board {
+    display: inline-grid;
+    gap: 0;
+    border: 2px solid #2c2c2a;
+    border-radius: 2px;
+    transition: border-color 0.3s ease;
+  }
+
+  .grid-board.result-correct { border-color: #1D9E75; }
+  .grid-board.result-wrong { border-color: #E24B4A; }
+
+  .cell {
+    width: 44px;
+    height: 44px;
+    border: 1px solid #2c2c2a;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.1s ease;
+    -webkit-user-select: none;
+    user-select: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: inherit;
+    position: relative;
+  }
+
+  .cell.state-undecided {
+    background: #c8c6be;
+    color: #2c2c2a;
+  }
+
+  .cell.state-black {
+    background: #2c2c2a;
+    color: #fff;
+  }
+
+  .cell.state-white {
+    background: #fff;
+    color: #2c2c2a;
+  }
+
+  .cell:hover {
+    opacity: 0.85;
+  }
+
+  .legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 1.25rem;
+    font-size: 0.8rem;
+    color: #888780;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .legend-swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    border: 1px solid #2c2c2a;
+  }
+
+  .legend-swatch.sw-gray { background: #c8c6be; }
+  .legend-swatch.sw-black { background: #2c2c2a; }
+  .legend-swatch.sw-white { background: #fff; }
+
+  .success-banner {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1.25rem;
+    border-radius: 12px;
+    background: #E1F5EE;
+    border: 1.5px solid #5DCAA5;
+    display: none;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .success-banner.show { display: block; }
+  .success-banner h2 { font-size: 1.2rem; font-weight: 600; color: #0F6E56; margin-bottom: 2px; }
+  .success-banner p { font-size: 0.85rem; color: #1D9E75; }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-4px); }
+    40% { transform: translateX(4px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(3px); }
+  }
+  .shake { animation: shake 0.4s ease; }
+
+  @keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+  .pop { animation: pop 0.4s ease; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+    <p>Left-click to toggle black, right-click to toggle white. <b>Mark all blacks and whites before checking.</b></p>
+</div>
+
+<div class="controls">
+  <button class="btn btn-check" id="checkBtn">Check grid</button>
+  <button class="btn btn-reset" id="resetBtn">Reset</button>
+  <span class="result-badge" id="resultBadge"></span>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><span class="legend-swatch sw-gray"></span> Undecided</div>
+  <div class="legend-item"><span class="legend-swatch sw-black"></span> Black (yes)</div>
+  <div class="legend-item"><span class="legend-swatch sw-white"></span> White (no)</div>
+</div>
+
+<div class="grid-container" id="gridContainer"></div>
+
+<div class="success-banner" id="successBanner">
+  <h2>Puzzle complete!</h2>
+  <p>All cells are correct.</p>
+</div>
+
+<script>
+
+// Solution grid: 1 = black, 2 = white
+var SOLUTION = [
+  [1,2,2,2,2,2,2,2,2,2],
+  [2,2,2,2,1,2,1,1,2,2],
+  [2,2,1,2,2,2,1,1,2,1],
+  [2,1,2,2,2,2,2,2,2,2],
+  [2,2,2,2,1,1,1,2,2,2],
+  [2,2,2,2,1,1,1,2,1,1],
+  [2,2,2,2,1,1,1,2,1,1],
+  [1,1,2,2,2,2,2,1,2,2],
+  [1,1,2,1,2,1,1,2,2,2],
+  [2,2,2,2,2,1,1,2,2,1],
+];
+var ANSWER = "AERODYNAMICS";
+
+// Grid dimensions
+var ROWS = 10;
+var COLS = 10;
+
+// Numbers in the grid: { "row,col": number }
+var CLUE_CELLS = {
+  "0,0": 1,
+  "0,4": 1,
+  "1,1": 0,
+  "1,8": 1,
+  "2,2": 1,
+  "2,4": 1,
+  "2,9": 1,
+  "3,0": 1,
+  "3,2": 2,
+  "5,5": 5,
+  "6,9": 3,
+  "7,2": 1,
+  "7,3": 1,
+  "7,7": 1,
+  "8,1": 3,
+  "8,5": 3,
+  "8,8": 0,
+  "9,9": 1,
+};
+
+// -------------------------------------------------------------------
+// STATE — 0 = undecided (gray), 1 = black, 2 = white
+// -------------------------------------------------------------------
+
+var grid = [];
+for (var r = 0; r < ROWS; r++) {
+  grid.push(Array(COLS).fill(0));
+}
+
+
+// -------------------------------------------------------------------
+// UNDO / REDO — stores {r, c, oldVal, newVal} per action
+// -------------------------------------------------------------------
+
+var undoStack = [];
+var redoStack = [];
+
+function recordAction(r, c, oldVal, newVal) {
+  undoStack.push({ r: r, c: c, oldVal: oldVal, newVal: newVal });
+  redoStack = [];
+}
+
+function undo() {
+  if (undoStack.length === 0) return;
+  var action = undoStack.pop();
+  grid[action.r][action.c] = action.oldVal;
+  applyState(cellElements[action.r][action.c], action.r, action.c);
+  redoStack.push(action);
+  clearResults();
+}
+
+function redo() {
+  if (redoStack.length === 0) return;
+  var action = redoStack.pop();
+  grid[action.r][action.c] = action.newVal;
+  applyState(cellElements[action.r][action.c], action.r, action.c);
+  undoStack.push(action);
+  clearResults();
+}
+
+document.addEventListener("keydown", function(e) {
+  var isCtrlOrMeta = e.ctrlKey || e.metaKey;
+  if (isCtrlOrMeta && e.key === "z" && !e.shiftKey) {
+    e.preventDefault();
+    undo();
+  } else if (isCtrlOrMeta && e.key === "z" && e.shiftKey) {
+    e.preventDefault();
+    redo();
+  } else if (isCtrlOrMeta && e.key === "y") {
+    e.preventDefault();
+    redo();
+  }
+});
+
+// -------------------------------------------------------------------
+// BUILD DOM
+// -------------------------------------------------------------------
+
+var gridContainer = document.getElementById("gridContainer");
+var checkBtn = document.getElementById("checkBtn");
+var resetBtn = document.getElementById("resetBtn");
+var resultBadge = document.getElementById("resultBadge");
+var successBanner = document.getElementById("successBanner");
+
+var board = document.createElement("div");
+board.className = "grid-board";
+board.style.gridTemplateColumns = "repeat(" + COLS + ", 44px)";
+board.style.gridTemplateRows = "repeat(" + ROWS + ", 44px)";
+
+var cellElements = [];
+
+for (var r = 0; r < ROWS; r++) {
+  var rowCells = [];
+  for (var c = 0; c < COLS; c++) {
+    (function(r, c) {
+      var cell = document.createElement("div");
+      cell.className = "cell state-undecided";
+
+      var key = r + "," + c;
+      if (CLUE_CELLS.hasOwnProperty(key)) {
+        cell.textContent = CLUE_CELLS[key];
+      }
+
+      // Left click: toggle black. Gray→black, black→gray, white→black.
+      cell.addEventListener("click", function() {
+        var oldVal = grid[r][c];
+        grid[r][c] = grid[r][c] === 1 ? 0 : 1;
+        recordAction(r, c, oldVal, grid[r][c]);
+        applyState(cell, r, c);
+        clearResults();
+      });
+
+      // Right click: toggle white. Gray→white, white→gray, black→white.
+      cell.addEventListener("contextmenu", function(e) {
+        e.preventDefault();
+        var oldVal = grid[r][c];
+        grid[r][c] = grid[r][c] === 2 ? 0 : 2;
+        recordAction(r, c, oldVal, grid[r][c]);
+        applyState(cell, r, c);
+        clearResults();
+      });
+
+      board.appendChild(cell);
+      rowCells.push(cell);
+    })(r, c);
+  }
+  cellElements.push(rowCells);
+}
+
+gridContainer.appendChild(board);
+
+// -------------------------------------------------------------------
+// RENDERING
+// -------------------------------------------------------------------
+
+var STATE_CLASSES = ["state-undecided", "state-black", "state-white"];
+
+function applyState(el, r, c) {
+  el.classList.remove("state-undecided", "state-black", "state-white");
+  el.classList.add(STATE_CLASSES[grid[r][c]]);
+
+  var key = r + "," + c;
+  if (CLUE_CELLS.hasOwnProperty(key)) {
+    el.textContent = CLUE_CELLS[key];
+  }
+}
+
+function clearResults() {
+  resultBadge.classList.remove("show");
+  resultBadge.className = "result-badge";
+  successBanner.classList.remove("show");
+  board.classList.remove("result-correct", "result-wrong");
+}
+
+// -------------------------------------------------------------------
+// CHECK — local comparison against SOLUTION
+// -------------------------------------------------------------------
+
+checkBtn.addEventListener("click", function() {
+  var isCorrect = true;
+
+  for (var r = 0; r < ROWS; r++) {
+    for (var c = 0; c < COLS; c++) {
+      // Treat undecided (0) as white (2), matching backend behavior
+      var val = grid[r][c] === 0 ? 2 : grid[r][c];
+      if (val !== SOLUTION[r][c]) {
+        isCorrect = false;
+        break;
+      }
+    }
+    if (!isCorrect) break;
+  }
+
+  board.classList.remove("result-correct", "result-wrong");
+  board.classList.add(isCorrect ? "result-correct" : "result-wrong");
+
+  resultBadge.textContent = isCorrect ? "Correct! Answer: " + ANSWER : "Incorrect";
+  resultBadge.className = "result-badge show " + (isCorrect ? "correct pop" : "wrong");
+
+  if (isCorrect) {
+    successBanner.classList.add("show");
+  } else {
+    successBanner.classList.remove("show");
+    checkBtn.classList.add("shake");
+    setTimeout(function() { checkBtn.classList.remove("shake"); }, 500);
+  }
+});
+
+// -------------------------------------------------------------------
+// RESET
+// -------------------------------------------------------------------
+
+resetBtn.addEventListener("click", function() {
+  for (var r = 0; r < ROWS; r++) {
+    for (var c = 0; c < COLS; c++) {
+      grid[r][c] = 0;
+      cellElements[r][c].classList.remove("state-undecided", "state-black", "state-white");
+      cellElements[r][c].classList.add("state-undecided");
+      var key = r + "," + c;
+      if (CLUE_CELLS.hasOwnProperty(key)) {
+        cellElements[r][c].textContent = CLUE_CELLS[key];
+      }
+    }
+  }
+  clearResults();
+});
+</script>
+</body>
+</html>

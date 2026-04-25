@@ -1,0 +1,240 @@
+
+
+
+
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="format-detection" content="telephone=no">
+    
+    <title>Alex&#x27;s Enigmarch</title>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=0.5">
+    <meta property="og:title" content="Alex's Enigmarch">
+    <meta property="og:description" content="Registration for this year's Alex&#x27;s Enigmarch is now open!">
+    <meta property="og:image" content="https://enigmarch.alexirpan.coFIXME">
+    <meta property="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <link rel="stylesheet" href="static/css/skeleton.css">
+    <link rel="stylesheet" href="static/css/base.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.touchswipe/1.6.19/jquery.touchSwipe.min.js"></script>
+    <script src="jsi18n/index.html"></script>
+    <script src="static/js/jquery.formset.js"></script>
+    <script src="static/js/sorttable.js"></script>
+    <script src="static/js/tray.js"></script>
+    <script src="static/js/notify.js"></script>
+    <script src="static/js/time.js"></script>
+    <link rel="icon" sizes="16x16 32x32 48x48 64x64" href="static/images/favicon.ico" type="image/vnd.microsoft.icon">
+    
+<script>
+  /* FIXME */
+</script>
+
+</head>
+<body>
+    <a class="skip-to-main">Press enter to skip to main content.</a>
+    <nav class="top-navbar">
+        <span class="tray">
+            <div class="top-tabs">
+                <div class="top-team-actions">
+                    
+                    
+                </div>
+                <div class="site-nav">
+                    <a href="index.html">
+                        Home
+                    </a>
+                    <a href="about.html">
+                        About
+                    </a>
+                    
+                    
+                    <a href="round/enigmarch.html">
+                        Puzzles
+                    </a>
+                    
+                    <a href="teams.html">
+                        Teams
+                    </a>
+                    
+                    
+                    <a class="selected-tab" href="wrapup.html">
+                        Wrap-Up
+                    </a>
+                    
+                </div>
+            </div>
+        </span>
+    </nav>
+    <script>
+    
+    
+    </script>
+    
+    <div class="top-more-actions">
+        
+<a href="stats.html" class="btn">Hunt Stats</a>
+<a href="bigboard.html" class="btn">Bigboard</a>
+<a href="biggraph.html" class="btn">Big Graph</a>
+
+    </div>
+    <div class="content">
+        
+
+<style>
+  aside {
+    display: none;
+  }
+
+  @media screen and (min-width: 961px) {
+    aside {
+      display: block;
+      position: fixed;
+      width: 240px;
+      top: 120px;
+      left: 0;
+    }
+
+    aside div {
+      color: var(--link-text-color);
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    aside :hover {
+      text-decoration: underline;
+    }
+
+    aside .highlight {
+      font-weight: bold;
+    }
+
+    .content {
+      margin-left: calc(240px - 10vw);
+    }
+  }
+</style>
+
+<h1>Wrap-Up</h1>
+
+<main>
+
+Thanks for participating in Alex's Enigmarch!
+
+In total, 56 teams solved at least one puzzle, 17 teams solved the metapuzzle (Day 32), and 5 teams 100%ed the hunt in the time limit. Congrats to
+Thirty-one Solves Before Interruption,
+Mathemagicians Answering Regularly Constructed Hunt-puzzles,
+Titan's Relentless March,
+chat,
+and tamini for solving all the puzzles!
+
+<h1>Hunt Philosophy</h1>
+
+<p>This event was heavily inspired by <a href="https://puzzles.patrickxia.me/puzzlebox/">Patrick's Puzzlebox</a>, an event
+by Patrick Xia where he wrote a puzzle a day, then ran them as part of a teammate social, with an unconventional scoring
+system. This event was in many ways a copy of that one, with Enigmarch as a forcing function for writing the puzzles.
+Thanks to Patrick for doing the first testsolves, and then thanks to everyone who showed up to the beta test:
+Austin, Catherine, Connor, Diyang, Eugene, Ivan, Liam, Nicholai, Olga, Robin, Rohit, and Tracey.</p>
+
+<p>I approached the process of writing and hosting from the standpoint of minimizing work as much as possible. Among other
+things, this meant:</p>
+
+<ul>
+    <li>The moment I came up with a solvable idea, start writing.</li>
+    <li>Pay attention to solver experience, but if the constructed puzzle looks bad, just keep going.</li>
+    <li>Testsolves are primarily for factchecking. Only nerfs, no buffs.</li>
+    <li>Cut corners on postproduction. I'm sure some of you noticed how many postprods were screenshots of Google Sheets.</li>
+    <li>Don't make the hunt site fancy.</li>
+</ul>
+
+<p>The hunt site is a barebones version of gph-site, which I picked over tph-site since I didn't need any
+of the React machinery. I then further stripped out
+gph-site features I didn't want to deal with, like email, hints, and notifications. It still took more time than I expected to postprod,
+because of implementing Day 32, a custom scoring system for the beta test, and then a different scoring system for
+the public run.</p>
+
+<p>One thing I learned over testing was that the small things like copy-to-clipboard are actually super important
+to what puzzles get worked on under time pressure. Although the puzzles were all finished by March 31, I did spend
+April uncutting some postproduction corners.</p>
+
+<h1>Format</h1>
+
+<p>The format of this hunt was inspired by other mindsport events, in particular security CTFs, which commonly
+use dynamic scoring to reward solves on harder flags. In fact, a few use
+more aggressive decay curves that weight low-solve flags much higher. In the beta test, I liked that this encouraged
+teams to look at old puzzles even while new puzzles were getting unlocked.
+I didn't want the hunt to be decided by the meta because I felt the meta was much simpler than many of its feeders.
+Based on the survey feedback, people either preferred the dynamic scoring or didn't care. I wouldn't extrapolate from this too much though. On average, I think solvers just want to do puzzles.</p>
+
+<p>As for the time limit, this was partly logistics.
+Since I was the only person on admin, I wanted to limit how much time I would need to spend "on call",
+However, there were non-logistics reasons too. Given the scoring system, I didn't like the
+idea of competitive teams grinding interminably on the hardest puzzles of the hunt. Especially because the hardest
+puzzles were more likely to be the messiest or least fun puzzles.
+The time limit was to cap how long a team could spend in that state.</p>
+
+<p>The aggressive time unlocking came because I strongly felt all teams should see all puzzles, but I wanted some element of suspense on seeing what would unlock next, and the surprise of unlocking Day 32. I set the unlocks to something I thought would be faster than most solvers, to ensure teams always had a puzzle to solve. Congrats to the few teams who caught up to the time unlocks and proved me wrong!</p>
+
+<p>My goal was that at least 1 team would fullsolve, but not much more than that, and that worked out. Nice!
+I'm honestly shocked it played out that way, given how little I was thinking about puzzle difficulty
+when writing.
+</p>
+
+<h1>Future</h1>
+
+<p>I'm not sure if I'm doing this again. Let's put it as a maybe. But I hope other people do it. I found that once
+I started, writing a puzzle a day was very achievable, and the lower standards made me more willing to construct genres I haven't done before.</p>
+
+<h1>Stats</h1>
+
+<p>You can download a guess log <a href="static/enigmarch_guesslog.csv" download>here</a>.</p>
+
+<p>You can view a graph of team performances <a href="biggraph.html">here</a>, or if you prefer a big table,
+you can see the Bigboard <a href="bigboard.html">here</a>.</p>
+
+</main>
+
+<aside>
+  <script>
+    const heads = [...$('h1,h2,h3,h4,h5,h6')].map(head => [head, $('<div>')
+      .text(head.textContent)
+      .css('padding-left', head.tagName.substr(1) + 'em')
+      .click(() => head.scrollIntoView())
+      .appendTo('aside')]);
+    function highlight() {
+      const rects = heads.map(([head]) => head.getBoundingClientRect());
+      heads.forEach(([head, link], i) => link.toggleClass('highlight',
+        (!rects[i + 1] || rects[i + 1].top > 0) && rects[i].top < innerHeight));
+    }
+    document.addEventListener('scroll', highlight, { passive: true });
+    highlight();
+  </script>
+</aside>
+
+
+    </div>
+    
+    <script>
+        const skipToMainLink = document.querySelector("a.skip-to-main");
+        const mainContentElement = document.getElementsByTagName("main")?.item(0) || document.querySelector("div.content");
+        if (skipToMainLink && mainContentElement) {
+            const mainContentAnchor = document.createElement("a");
+            const anchorId = "main-content-anchor"
+            mainContentAnchor.className = anchorId;
+            mainContentAnchor.id = anchorId;
+            skipToMainLink.href = `#${anchorId}`;
+            mainContentElement.parentNode.insertBefore(mainContentAnchor, mainContentElement);
+        }
+    </script>
+    <footer>
+        Powered by <a href="https://github.com/galacticpuzzlehunt/gph-site">gph-site</a>
+    </footer>
+</body>
+</html>
