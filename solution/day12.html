@@ -1,0 +1,162 @@
+
+
+
+
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="format-detection" content="telephone=no">
+    
+<title>Solution: Day 12: CONCRETE</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=0.5">
+    <meta property="og:title" content="Alex's Enigmarch">
+    <meta property="og:description" content="Registration for this year's Alex&#x27;s Enigmarch is now open!">
+    <meta property="og:image" content="https://enigmarch.alexirpan.coFIXME">
+    <meta property="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <link rel="stylesheet" href="../static/css/skeleton.css">
+    <link rel="stylesheet" href="../static/css/base.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.touchswipe/1.6.19/jquery.touchSwipe.min.js"></script>
+    <script src="../jsi18n/index.html"></script>
+    <script src="../static/js/jquery.formset.js"></script>
+    <script src="../static/js/sorttable.js"></script>
+    <script src="../static/js/tray.js"></script>
+    <script src="../static/js/notify.js"></script>
+    <script src="../static/js/time.js"></script>
+    <link rel="icon" sizes="16x16 32x32 48x48 64x64" href="../static/images/favicon.ico" type="image/vnd.microsoft.icon">
+    
+<script>
+  /* FIXME */
+</script>
+
+</head>
+<body>
+    <a class="skip-to-main">Press enter to skip to main content.</a>
+    <nav class="top-navbar">
+        <span class="tray">
+            <div class="top-tabs">
+                <div class="top-team-actions">
+                    
+                    
+                </div>
+                <div class="site-nav">
+                    <a href="../index.html">
+                        Home
+                    </a>
+                    <a href="../about.html">
+                        About
+                    </a>
+                    
+                    
+                    <a class="selected-tab" href="../round/enigmarch.html">
+                        Puzzles
+                    </a>
+                    
+                    <a href="../teams.html">
+                        Teams
+                    </a>
+                    
+                    
+                    <a href="../wrapup.html">
+                        Wrap-Up
+                    </a>
+                    
+                </div>
+            </div>
+        </span>
+    </nav>
+    <script>
+    
+    
+    </script>
+    
+    <div class="top-more-actions">
+        
+<a href="../puzzle/day12.html" class="btn">Back to the puzzle</a>
+
+    </div>
+    <div class="content">
+        
+
+<style>
+h2 {
+    font-size: 2.5rem;
+    font-weight: normal;
+    font-style: italic;
+    margin-bottom: 2rem;
+}
+
+h4 {
+    font-size: 2rem;
+    font-weight: normal;
+    margin: 2rem 0;
+}
+</style>
+
+<h1>
+    Solution: Day 12: CONCRETE
+    <div class="solved-title-marker">Answer: <span class="solved-title-answer spoiler">INGALLS BUILDING</span></div>
+</h1>
+
+<main class="puzzle-main">
+    <h2 style="margin-top: 0">
+        Written by
+        
+Alex Irpan
+
+    </h2>
+
+    
+    <p>First solve the skyscrapers puzzle.</p>
+<p><img style="max-width:100%" src="../static/solution_resources/day12/skyscraper.png"></p>
+<p>We want to arrange the floor plans in some order, but how? If we look at the center square of the floor plans (centrally from flavor), we get ARBER, which can be rearranged to REBAR, used to reinforce concrete.
+Treating the grids as floors of a 5x5x5 cube, arrange such that REBAR can be spelled out in the middle going top to bottom. The bottom floor is given as disambiguation.</p>
+<p><img style="max-width:100%" src="../static/solution_resources/day12/tower.png"></p>
+<p>For each floor, read the letters for the cells of matching height. Again, read from top to bottom (floor 5 to 1) to get the cluephrase</p>
+<p>ANS ELZNER AND ANDERSON TOWER</p>
+<p>which solves to <span class="solution-answer">INGALLS BUILDING</span>, the first
+skyscraper made of reinforced concrete.</p>
+
+    
+    
+    <h2 id="authors-notes">Author&rsquo;s Notes</h2>
+    <p>When I hear the word concrete, my first reaction is the <a href="https://arxiv.org/abs/1611.00712">Concrete distribution paper</a> by (Maddison et al 2016). This is also know as the <a href="https://arxiv.org/abs/1611.01144">Gumbel Softmax</a> trick, since it was found independently by (Jang et al 2016), and the two were published 1 day apart. Both are well cited, but the latter has twice as many citations, so I'll leave it to you who used the better name.</p>
+<p>These papers led to the follow-up of <a href="https://arxiv.org/abs/1703.07370">REBAR: Low-variance unbiased gradient estimates for discrete latent variable models</a>,
+by (Tucker et al, 2017).
+Yes, this was backronymed, and for some reason it's lived rent free in my head for 10 years. Hence why my first thought on seeing the prompt CONCRETE was to find a way to fit REBAR into a puzzle.</p>
+<p>In writing this, I was reminded of <a href="https://www.puzzlesaremagic.com/puzzle/flying-high.html">Flying High</a>, a puzzle contributed by Anderson Wang for MLP: Puzzles are Magic, and my first real interaction with writing logic puzzles, even if it was only via testsolving. Testing that puzzle has made me unusually attuned to the dynamics of 5x5 skyscripers.
+When looking for answers, it seemed fitting that one of them could have "Anderson" in the cluephrase.</p>
+<p>In the original ideation, each 5x5 grid would be formed by solving a 5x5 crossword, but the letter constraints made it too hard for me to construct in a single night, so I gave up and gave them directly.</p>
+<p>I thought about not giving any hints towards where REBAR came from, but decided that if I didn't hint it, teams would brute force the 4! arrangements instead, and skip the REBAR a-ha entirely. In testsolving, the brute force happened anyways, but I believe some of you solvers will find the intended solution.</p>
+    
+
+    
+    
+</main>
+
+
+    </div>
+    
+    <script>
+        const skipToMainLink = document.querySelector("a.skip-to-main");
+        const mainContentElement = document.getElementsByTagName("main")?.item(0) || document.querySelector("div.content");
+        if (skipToMainLink && mainContentElement) {
+            const mainContentAnchor = document.createElement("a");
+            const anchorId = "main-content-anchor"
+            mainContentAnchor.className = anchorId;
+            mainContentAnchor.id = anchorId;
+            skipToMainLink.href = `#${anchorId}`;
+            mainContentElement.parentNode.insertBefore(mainContentAnchor, mainContentElement);
+        }
+    </script>
+    <footer>
+        Powered by <a href="https://github.com/galacticpuzzlehunt/gph-site">gph-site</a>
+    </footer>
+</body>
+</html>

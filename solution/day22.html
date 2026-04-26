@@ -1,0 +1,173 @@
+
+
+
+
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="format-detection" content="telephone=no">
+    
+<title>Solution: Day 22: PLANET</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=0.5">
+    <meta property="og:title" content="Alex's Enigmarch">
+    <meta property="og:description" content="Registration for this year's Alex&#x27;s Enigmarch is now open!">
+    <meta property="og:image" content="https://enigmarch.alexirpan.coFIXME">
+    <meta property="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <link rel="stylesheet" href="../static/css/skeleton.css">
+    <link rel="stylesheet" href="../static/css/base.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.touchswipe/1.6.19/jquery.touchSwipe.min.js"></script>
+    <script src="../jsi18n/index.html"></script>
+    <script src="../static/js/jquery.formset.js"></script>
+    <script src="../static/js/sorttable.js"></script>
+    <script src="../static/js/tray.js"></script>
+    <script src="../static/js/notify.js"></script>
+    <script src="../static/js/time.js"></script>
+    <link rel="icon" sizes="16x16 32x32 48x48 64x64" href="../static/images/favicon.ico" type="image/vnd.microsoft.icon">
+    
+<script>
+  /* FIXME */
+</script>
+
+</head>
+<body>
+    <a class="skip-to-main">Press enter to skip to main content.</a>
+    <nav class="top-navbar">
+        <span class="tray">
+            <div class="top-tabs">
+                <div class="top-team-actions">
+                    
+                    
+                </div>
+                <div class="site-nav">
+                    <a href="../index.html">
+                        Home
+                    </a>
+                    <a href="../about.html">
+                        About
+                    </a>
+                    
+                    
+                    <a class="selected-tab" href="../round/enigmarch.html">
+                        Puzzles
+                    </a>
+                    
+                    <a href="../teams.html">
+                        Teams
+                    </a>
+                    
+                    
+                    <a href="../wrapup.html">
+                        Wrap-Up
+                    </a>
+                    
+                </div>
+            </div>
+        </span>
+    </nav>
+    <script>
+    
+    
+    </script>
+    
+    <div class="top-more-actions">
+        
+<a href="../puzzle/day22.html" class="btn">Back to the puzzle</a>
+
+    </div>
+    <div class="content">
+        
+
+<style>
+h2 {
+    font-size: 2.5rem;
+    font-weight: normal;
+    font-style: italic;
+    margin-bottom: 2rem;
+}
+
+h4 {
+    font-size: 2rem;
+    font-weight: normal;
+    margin: 2rem 0;
+}
+</style>
+
+<h1>
+    Solution: Day 22: PLANET
+    <div class="solved-title-marker">Answer: <span class="solved-title-answer spoiler">ZODIAC</span></div>
+</h1>
+
+<main class="puzzle-main">
+    <h2 style="margin-top: 0">
+        Written by
+        
+Alex Irpan
+
+    </h2>
+
+    
+    <p>Based on cluing, we should try to identify locations. The key a-ha is to realize that each clue is describing a Mars lander or rover. (More famous rovers were deliberately given less direct cluing - the expected break-in is on Zhurong.)</p>
+<pre>
+Grit                    Perseverance
+Whiskey, for example    Spirit
+Philomena, in Equestria Phoenix
+RPG                     Pathfinder
+Understanding           Insight
+Chance                  Opportunity
+Meng Huo's wife         Zhurong
+</pre>
+
+<p>The given grid is 18 x 36. Given the (0,0) at the center, we can map this to a lat-long grid where each square is 10 degrees.
+Find each lander's location, then take the midpoint of the straight line path between them. This is the same as averaging the coordinates if we pretend we are on a 2D grid. We use the Wikipedia article's infobox for the location, which is sometimes slightly different for rovers that have traveled from their landing site, but the 10x10 square clued isn't affected by this.</p>
+<pre>
+From            Start                   End                     To          Midpoint
+Perseverance    (18.447, 77.402)        (-14.5684, 175.4726)    Spirit      (1.9393, 126.4373)  Z
+Spirit          (-14.5684, 175.4726)    (68.2188, -125.7492)    Phoenix     (26.8252, 24.8618)  O
+Phoenix         (68.2188, -125.7492)    (19.0972, -33.2539)     Pathfinder  (43.6580, -79.5015) D
+Pathfinder      (19.0972, -33.2539)     (4.5024, 135.6234)      Insight     (11.7998, 51.1848)  I
+Insight         (4.5024, 135.6234)      (-1.9462, -5.5266)      Opportunity (1.2781, 65.0484)   A
+Opportunity     (-1.9462, -5.5266)      (25.102, 109.914)       Zhurong     (11.5779, 52.1937)  C
+</pre>
+<p><img style="max-width:100%" src="../static/solution_resources/day22/planet_grid.png"></p>
+<p>The answer is <span class="solution-answer">ZODIAC</span>.</p>
+
+    
+    
+    <h2 id="authors-notes">Author&rsquo;s Notes</h2>
+    <p>After a few days of not using the prompt semantically, I wanted a puzzle more clearly related to the prompt, and ended up with this First You Visit esque idea.
+I considered making it more First You Visit like by having you write places into the grid, but decided that was too much work, even if I gave almost all letters myself.
+Similarly, I considered requiring the solve to find midpoints along the great circle path on a sphere, rather than the path on a 2d plane. I realized didn't want to construct that, and if I don't want to construct it, solvers shouldn't have to do it.</p>
+<p>I did want to fit in Mars geographic features like Olympus Mons, but rovers were just much easier to clue. I had a few geography clues in earlier versions, but dropped them for consistency.</p>
+    
+
+    
+    
+</main>
+
+
+    </div>
+    
+    <script>
+        const skipToMainLink = document.querySelector("a.skip-to-main");
+        const mainContentElement = document.getElementsByTagName("main")?.item(0) || document.querySelector("div.content");
+        if (skipToMainLink && mainContentElement) {
+            const mainContentAnchor = document.createElement("a");
+            const anchorId = "main-content-anchor"
+            mainContentAnchor.className = anchorId;
+            mainContentAnchor.id = anchorId;
+            skipToMainLink.href = `#${anchorId}`;
+            mainContentElement.parentNode.insertBefore(mainContentAnchor, mainContentElement);
+        }
+    </script>
+    <footer>
+        Powered by <a href="https://github.com/galacticpuzzlehunt/gph-site">gph-site</a>
+    </footer>
+</body>
+</html>

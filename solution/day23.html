@@ -1,0 +1,165 @@
+
+
+
+
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="format-detection" content="telephone=no">
+    
+<title>Solution: Day 23: MOVING</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=0.5">
+    <meta property="og:title" content="Alex's Enigmarch">
+    <meta property="og:description" content="Registration for this year's Alex&#x27;s Enigmarch is now open!">
+    <meta property="og:image" content="https://enigmarch.alexirpan.coFIXME">
+    <meta property="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <link rel="stylesheet" href="../static/css/skeleton.css">
+    <link rel="stylesheet" href="../static/css/base.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.touchswipe/1.6.19/jquery.touchSwipe.min.js"></script>
+    <script src="../jsi18n/index.html"></script>
+    <script src="../static/js/jquery.formset.js"></script>
+    <script src="../static/js/sorttable.js"></script>
+    <script src="../static/js/tray.js"></script>
+    <script src="../static/js/notify.js"></script>
+    <script src="../static/js/time.js"></script>
+    <link rel="icon" sizes="16x16 32x32 48x48 64x64" href="../static/images/favicon.ico" type="image/vnd.microsoft.icon">
+    
+<script>
+  /* FIXME */
+</script>
+
+</head>
+<body>
+    <a class="skip-to-main">Press enter to skip to main content.</a>
+    <nav class="top-navbar">
+        <span class="tray">
+            <div class="top-tabs">
+                <div class="top-team-actions">
+                    
+                    
+                </div>
+                <div class="site-nav">
+                    <a href="../index.html">
+                        Home
+                    </a>
+                    <a href="../about.html">
+                        About
+                    </a>
+                    
+                    
+                    <a class="selected-tab" href="../round/enigmarch.html">
+                        Puzzles
+                    </a>
+                    
+                    <a href="../teams.html">
+                        Teams
+                    </a>
+                    
+                    
+                    <a href="../wrapup.html">
+                        Wrap-Up
+                    </a>
+                    
+                </div>
+            </div>
+        </span>
+    </nav>
+    <script>
+    
+    
+    </script>
+    
+    <div class="top-more-actions">
+        
+<a href="../puzzle/day23.html" class="btn">Back to the puzzle</a>
+
+    </div>
+    <div class="content">
+        
+
+<style>
+h2 {
+    font-size: 2.5rem;
+    font-weight: normal;
+    font-style: italic;
+    margin-bottom: 2rem;
+}
+
+h4 {
+    font-size: 2rem;
+    font-weight: normal;
+    margin: 2rem 0;
+}
+</style>
+
+<h1>
+    Solution: Day 23: MOVING
+    <div class="solved-title-marker">Answer: <span class="solved-title-answer spoiler">TRANSLATE</span></div>
+</h1>
+
+<main class="puzzle-main">
+    <h2 style="margin-top: 0">
+        Written by
+        
+Alex Irpan
+
+    </h2>
+
+    
+    <p>Find the times at which clues line up, then solve each. Each is a 9 letter answer,
+and if we order by 10s digit then index by 1s digit, we'll get the answer.</p>
+<pre>
+Time    Clue        Answer
+19  Two weeks   FORTNIGHT   9   T
+27  Fruit whose color is in name    BLUEBERRY   7   R
+35  Emitted by uranium  RADIATION   5   A
+47  Minotaur's home LABYRINTH   7   N
+59  Changeling queen    CHRYSALIS   9   S
+66  Paddington's favorite   MARMALADE   6   L
+77  Orientation LANDSCAPE   7   A
+85  Pretty  BEAUTIFUL   5   T
+92  Celery or spinach   VEGETABLE   2   E
+</pre>
+
+<p>The answer is <span class="solution-answer">TRANSLATE</span></p>
+
+    
+    
+    <h2 id="authors-notes">Author&rsquo;s Notes</h2>
+    <p>Ugh what a mess. I spent 4 hours trying to make an alternate version work, where the times were 0-1000 or 0-10000 numbers, then having both top and bottom move at different rates and require some math to find the exact line-up time. It turned out this was a bad idea, because with values like 109, the difference in view at say 108 or 110 is only shifted by a relative distance of 1% of the full image, which isn't perceptible for humans.</p>
+<p>It took me a while to realize this and move down to the version with times in range 1-100.
+It also took me a while to make the site behave the way I wanted. It's mostly vibe-coded, but I made a ton of manual edits to clean up the UX.</p>
+<p>Why did I try to write an animated / interactive puzzle, I know from experience that these are a trap for getting puzzles out quickly.</p>
+    
+
+    
+    
+</main>
+
+
+    </div>
+    
+    <script>
+        const skipToMainLink = document.querySelector("a.skip-to-main");
+        const mainContentElement = document.getElementsByTagName("main")?.item(0) || document.querySelector("div.content");
+        if (skipToMainLink && mainContentElement) {
+            const mainContentAnchor = document.createElement("a");
+            const anchorId = "main-content-anchor"
+            mainContentAnchor.className = anchorId;
+            mainContentAnchor.id = anchorId;
+            skipToMainLink.href = `#${anchorId}`;
+            mainContentElement.parentNode.insertBefore(mainContentAnchor, mainContentElement);
+        }
+    </script>
+    <footer>
+        Powered by <a href="https://github.com/galacticpuzzlehunt/gph-site">gph-site</a>
+    </footer>
+</body>
+</html>

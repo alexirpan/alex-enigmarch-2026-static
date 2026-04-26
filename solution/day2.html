@@ -1,0 +1,178 @@
+
+
+
+
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="format-detection" content="telephone=no">
+    
+<title>Solution: Day 2: COLOR</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=0.5">
+    <meta property="og:title" content="Alex's Enigmarch">
+    <meta property="og:description" content="Registration for this year's Alex&#x27;s Enigmarch is now open!">
+    <meta property="og:image" content="https://enigmarch.alexirpan.coFIXME">
+    <meta property="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <link rel="stylesheet" href="../static/css/skeleton.css">
+    <link rel="stylesheet" href="../static/css/base.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.touchswipe/1.6.19/jquery.touchSwipe.min.js"></script>
+    <script src="../jsi18n/index.html"></script>
+    <script src="../static/js/jquery.formset.js"></script>
+    <script src="../static/js/sorttable.js"></script>
+    <script src="../static/js/tray.js"></script>
+    <script src="../static/js/notify.js"></script>
+    <script src="../static/js/time.js"></script>
+    <link rel="icon" sizes="16x16 32x32 48x48 64x64" href="../static/images/favicon.ico" type="image/vnd.microsoft.icon">
+    
+<script>
+  /* FIXME */
+</script>
+
+</head>
+<body>
+    <a class="skip-to-main">Press enter to skip to main content.</a>
+    <nav class="top-navbar">
+        <span class="tray">
+            <div class="top-tabs">
+                <div class="top-team-actions">
+                    
+                    
+                </div>
+                <div class="site-nav">
+                    <a href="../index.html">
+                        Home
+                    </a>
+                    <a href="../about.html">
+                        About
+                    </a>
+                    
+                    
+                    <a class="selected-tab" href="../round/enigmarch.html">
+                        Puzzles
+                    </a>
+                    
+                    <a href="../teams.html">
+                        Teams
+                    </a>
+                    
+                    
+                    <a href="../wrapup.html">
+                        Wrap-Up
+                    </a>
+                    
+                </div>
+            </div>
+        </span>
+    </nav>
+    <script>
+    
+    
+    </script>
+    
+    <div class="top-more-actions">
+        
+<a href="../puzzle/day2.html" class="btn">Back to the puzzle</a>
+
+    </div>
+    <div class="content">
+        
+
+<style>
+h2 {
+    font-size: 2.5rem;
+    font-weight: normal;
+    font-style: italic;
+    margin-bottom: 2rem;
+}
+
+h4 {
+    font-size: 2rem;
+    font-weight: normal;
+    margin: 2rem 0;
+}
+</style>
+
+<h1>
+    Solution: Day 2: COLOR
+    <div class="solved-title-marker">Answer: <span class="solved-title-answer spoiler">ILLUMINATION</span></div>
+</h1>
+
+<main class="puzzle-main">
+    <h2 style="margin-top: 0">
+        Written by
+        
+Alex Irpan
+
+    </h2>
+
+    
+    <p>We are given an interactive Lights Out puzzle, with a few changes.</p>
+<ul>
+<li>The goal is to make the entire grid light up (hence why it's called Lights On instead of Lights Off)</li>
+<li>On each click, instead of toggling on/off, we toggle R, G, or B, rotating each click.</li>
+</ul>
+<p>There are 5 levels, two labeled Examples and three labeled Puzzles.</p>
+<p>The examples are to teach how extraction works. If we imagine the puzzle as a grid:</p>
+<pre>
+A   B   C   D   E
+F   G   H   I   J
+K   L   M   N   O
+P   Q   R   S   T
+U   V   W   X   Y
+</pre>
+
+<p>Example One can be solved by clicking the squares for O, N, E in order. For Example Two, clicking T, W, O in order solves. This extraction is hinted by 1 and 2 being spelled out in the level name. These examples also disambiguate that I and J go in separate cells, rather than merging I/J together like some 5x5 letter grids sometimes do.</p>
+<p>For the Puzzle levels, we should find a winning sequence of clicks, then convert them to letters. Each answer is slightly ambiguous up to the order of trigrams (since we can perform each set of 3 clicks in any order), and we can also add extra clicks to the shortest solution for each level, but there should be one natural shortest word to form.</p>
+<p>Puzzle 1: GRU<br />
+Puzzle 2: ANIMATION<br />
+Puzzle 3: STUDIO</p>
+<p>The answer is <span class="solution-answer">ILLUMINATION</span>.</p>
+
+    
+    
+    <h2 id="authors-notes">Author&rsquo;s Notes</h2>
+    <p>I had the RGB lights out idea pretty quickly, and then most of the thinking was on deciding how extraction would work and whether it was viable to solve.
+I convinced myself you have enough constraints thanks to RGB forcing ordering within each trigram, and it testsolved okay, so I shipped it.</p>
+<p>This puzzle was deliberately a lot more difficult than Day 1. I was imagining a hypothetical solver, fresh off solving Day 1, opening Day 2 with swagger,
+and going "oh no".</p>
+<p>This is one of a few puzzles where I would definitely would not have tried to write
+it in a day if I didn't have LLMs to help do the coding. During the month, I never
+used an LLM for ideating puzzles,
+but I did use them to write code for word constraint searching and interactive
+widgets.</p>
+<p>Originally, the clue phrase was MINIONS ANIMATION STUDIO, but on day 5 I realized that the Ns in MINIONS cancel out,
+and you can only prove the answer trigrams are (MIx)(IOx)S, where x can be any letter. I didn't want to use GRU since I thought it would make it too easy to skip the later levels, but decided this swap was safer.</p>
+<p>I'm post prodding this solution on April 3rd and realizing it would have been so topical to use MARIO instead. Oh well.</p>
+    
+
+    
+    
+</main>
+
+
+    </div>
+    
+    <script>
+        const skipToMainLink = document.querySelector("a.skip-to-main");
+        const mainContentElement = document.getElementsByTagName("main")?.item(0) || document.querySelector("div.content");
+        if (skipToMainLink && mainContentElement) {
+            const mainContentAnchor = document.createElement("a");
+            const anchorId = "main-content-anchor"
+            mainContentAnchor.className = anchorId;
+            mainContentAnchor.id = anchorId;
+            skipToMainLink.href = `#${anchorId}`;
+            mainContentElement.parentNode.insertBefore(mainContentAnchor, mainContentElement);
+        }
+    </script>
+    <footer>
+        Powered by <a href="https://github.com/galacticpuzzlehunt/gph-site">gph-site</a>
+    </footer>
+</body>
+</html>

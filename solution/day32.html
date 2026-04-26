@@ -1,0 +1,162 @@
+
+
+
+
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="format-detection" content="telephone=no">
+    
+<title>Solution: Day 32: ???</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=0.5">
+    <meta property="og:title" content="Alex's Enigmarch">
+    <meta property="og:description" content="Registration for this year's Alex&#x27;s Enigmarch is now open!">
+    <meta property="og:image" content="https://enigmarch.alexirpan.coFIXME">
+    <meta property="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <link rel="stylesheet" href="../static/css/skeleton.css">
+    <link rel="stylesheet" href="../static/css/base.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.touchswipe/1.6.19/jquery.touchSwipe.min.js"></script>
+    <script src="../jsi18n/index.html"></script>
+    <script src="../static/js/jquery.formset.js"></script>
+    <script src="../static/js/sorttable.js"></script>
+    <script src="../static/js/tray.js"></script>
+    <script src="../static/js/notify.js"></script>
+    <script src="../static/js/time.js"></script>
+    <link rel="icon" sizes="16x16 32x32 48x48 64x64" href="../static/images/favicon.ico" type="image/vnd.microsoft.icon">
+    
+<script>
+  /* FIXME */
+</script>
+
+</head>
+<body>
+    <a class="skip-to-main">Press enter to skip to main content.</a>
+    <nav class="top-navbar">
+        <span class="tray">
+            <div class="top-tabs">
+                <div class="top-team-actions">
+                    
+                    
+                </div>
+                <div class="site-nav">
+                    <a href="../index.html">
+                        Home
+                    </a>
+                    <a href="../about.html">
+                        About
+                    </a>
+                    
+                    
+                    <a class="selected-tab" href="../round/enigmarch.html">
+                        Puzzles
+                    </a>
+                    
+                    <a href="../teams.html">
+                        Teams
+                    </a>
+                    
+                    
+                    <a href="../wrapup.html">
+                        Wrap-Up
+                    </a>
+                    
+                </div>
+            </div>
+        </span>
+    </nav>
+    <script>
+    
+    
+    </script>
+    
+    <div class="top-more-actions">
+        
+<a href="../puzzle/day32.html" class="btn">Back to the puzzle</a>
+
+    </div>
+    <div class="content">
+        
+
+<style>
+h2 {
+    font-size: 2.5rem;
+    font-weight: normal;
+    font-style: italic;
+    margin-bottom: 2rem;
+}
+
+h4 {
+    font-size: 2rem;
+    font-weight: normal;
+    margin: 2rem 0;
+}
+</style>
+
+<h1>
+    Solution: Day 32: ???
+    <div class="solved-title-marker">Answer: <span class="solved-title-answer spoiler">APRIL PUZZLES SHALL BRING MAY MUSCLES</span></div>
+</h1>
+
+<main class="puzzle-main">
+    <h2 style="margin-top: 0">
+        Written by
+        
+Alex Irpan
+
+    </h2>
+
+    
+    <p>We meet a character that is the Fool from April Fool's Day (or March 32 for the cultured). Once this puzzle unlocks, every solved puzzle will have a flyer we can download. Some are blue, whereas others are gold. The Fool also gives us a starting flying with a jester's hat.</p>
+<p>Once we collect enough flyers, we can figure out the following.</p>
+<ul>
+<li>Blue flyers are images cluing Major Arcana from tarot. We use the Rider-Waite numbering system. The flyer from the meta page corresponds to the Fool, and goes first.</li>
+<li>Gold flyers are images cluing words from the first 10 lines of the song Fool's Gold by One Direction. These should be ordered by song order.</li>
+</ul>
+<p>Each flyer's number can be indexed into the puzzle answer to get an extract letter</p>
+<p>(Full table redacted to prevent spoiling feeder answers).</p>
+<p>Reading the blue then gold letters in order gives <span class="solution-answer">APRIL PUZZLES SHALL BRING MAY MUSCLES</span>.</p>
+
+    
+    
+    <h2 id="authors-notes">Author&rsquo;s Notes</h2>
+    <p>Welcome to the secret extra puzzle.
+The idea of an April Fool's Day spaghetti meta happened around Day 10.
+Since I had already thought about the scoring system by this time, I knew that if a meta was made, I wanted it to provide as little backsolve information as possible. I also wanted as few constraints as possible on feeder answers to avoid getting stuck on puzzle construction. I thought about the mechanics over the next few days, convinced myself I was going to write an extra puzzle, and started seriously tracking which
+letters I'd used up starting Day 20.
+The only concern I had was implementing the desired logic in the hunt website, but I was confident I could do it if I spent the time.</p>
+<p>The two any-answer puzzles were deliberately written to provide answer flexibility and leave the option of a spaghetti meta open. But, I do also think those puzzles are better without extraction.</p>
+<p>The idea, experience wise, was for this puzzle to be a surprise when it unlocked, because of how telegraphed 31 puzzles for 31 days was. I hope that paid off!
+The Major Arcana idea was very immediate, but the source of the remaining answers was less unclear. I considered using ten Fool's X phrases (i.e Gold, Mate, Landing, etc.) but I didn't find a set of ten I liked, so I went all in on the gold.</p>
+    
+
+    
+    
+</main>
+
+
+    </div>
+    
+    <script>
+        const skipToMainLink = document.querySelector("a.skip-to-main");
+        const mainContentElement = document.getElementsByTagName("main")?.item(0) || document.querySelector("div.content");
+        if (skipToMainLink && mainContentElement) {
+            const mainContentAnchor = document.createElement("a");
+            const anchorId = "main-content-anchor"
+            mainContentAnchor.className = anchorId;
+            mainContentAnchor.id = anchorId;
+            skipToMainLink.href = `#${anchorId}`;
+            mainContentElement.parentNode.insertBefore(mainContentAnchor, mainContentElement);
+        }
+    </script>
+    <footer>
+        Powered by <a href="https://github.com/galacticpuzzlehunt/gph-site">gph-site</a>
+    </footer>
+</body>
+</html>

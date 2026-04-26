@@ -1,0 +1,182 @@
+
+
+
+
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="format-detection" content="telephone=no">
+    
+<title>Solution: Day 20: CARD</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=0.5">
+    <meta property="og:title" content="Alex's Enigmarch">
+    <meta property="og:description" content="Registration for this year's Alex&#x27;s Enigmarch is now open!">
+    <meta property="og:image" content="https://enigmarch.alexirpan.coFIXME">
+    <meta property="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <link rel="stylesheet" href="../static/css/skeleton.css">
+    <link rel="stylesheet" href="../static/css/base.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.touchswipe/1.6.19/jquery.touchSwipe.min.js"></script>
+    <script src="../jsi18n/index.html"></script>
+    <script src="../static/js/jquery.formset.js"></script>
+    <script src="../static/js/sorttable.js"></script>
+    <script src="../static/js/tray.js"></script>
+    <script src="../static/js/notify.js"></script>
+    <script src="../static/js/time.js"></script>
+    <link rel="icon" sizes="16x16 32x32 48x48 64x64" href="../static/images/favicon.ico" type="image/vnd.microsoft.icon">
+    
+<script>
+  /* FIXME */
+</script>
+
+</head>
+<body>
+    <a class="skip-to-main">Press enter to skip to main content.</a>
+    <nav class="top-navbar">
+        <span class="tray">
+            <div class="top-tabs">
+                <div class="top-team-actions">
+                    
+                    
+                </div>
+                <div class="site-nav">
+                    <a href="../index.html">
+                        Home
+                    </a>
+                    <a href="../about.html">
+                        About
+                    </a>
+                    
+                    
+                    <a class="selected-tab" href="../round/enigmarch.html">
+                        Puzzles
+                    </a>
+                    
+                    <a href="../teams.html">
+                        Teams
+                    </a>
+                    
+                    
+                    <a href="../wrapup.html">
+                        Wrap-Up
+                    </a>
+                    
+                </div>
+            </div>
+        </span>
+    </nav>
+    <script>
+    
+    
+    </script>
+    
+    <div class="top-more-actions">
+        
+<a href="../puzzle/day20.html" class="btn">Back to the puzzle</a>
+
+    </div>
+    <div class="content">
+        
+
+<style>
+h2 {
+    font-size: 2.5rem;
+    font-weight: normal;
+    font-style: italic;
+    margin-bottom: 2rem;
+}
+
+h4 {
+    font-size: 2rem;
+    font-weight: normal;
+    margin: 2rem 0;
+}
+</style>
+
+<h1>
+    Solution: Day 20: CARD
+    <div class="solved-title-marker">Answer: <span class="solved-title-answer spoiler">FICKLE</span></div>
+</h1>
+
+<main class="puzzle-main">
+    <h2 style="margin-top: 0">
+        Written by
+        
+Alex Irpan
+
+    </h2>
+
+    
+    <p>The game being discussed is Magic the Gathering. As we work through the givens, we should realize that the problem is underspecified. However, we can define some constraints based on the given text. As instructed, we must find all possible values of the given expression. It turns out there are 6 answers.</p>
+<ol>
+<li>
+<p>Frodo cannot block Aang, so Aang needs evasion of some kind. The only option is flying.</p>
+<p>There are 4 possible Aangs with flying that are fewer than 4 colors: Air Nomad, At the Crossroads, Swift Savior, and Last Airbender. Appa, Aang's Companion does not feature Aang in the art. The back sides of At the Crossroads or Swift Savior don't count because the creature is untransformed. Ascendant Airbender does not have evasion because each player has 20 life.</p>
+<p>The possible damage values for A are 2 (Swift Savior), 3 (At the Crossroads or Last Airbender), or 5 (Air Nomad).</p>
+</li>
+<li>
+<p>Frodo invests 5 mana activating his abilities. Having been tempted by the Ring once, they attack Leonardo, who cannot block even though he wants to. Leonardo loses B life and Frodo gains C life,</p>
+<p>The only Frodo card with activated abilities is Frodo, Sauron's Bane. Activating all of his abilities will make Frodo a 2/3 lifelink. Being tempted by the ring once makes Frodo unblockable by creatures with greater power, so we know Leonardo has at least 3 power for the next step. (This is not needed for the logic, but is mentioned for completeness and could act as a check.)</p>
+<p>B must be 2, and C must be 2.</p>
+</li>
+<li>
+<p>Leonardo spends 5 mana activating his abilities, then attacks Aang. He deals D damage and gains E life.</p>
+<p>Here, we've been deliberate on only using "Leonardo", since this could mean either Leonardo da Vinci from the Assassin's Creed set, or Leonardo the ninja turtle from the TMNT set. It turns out either is valid. If it's Leonardo da Vinci, the activated ability does nothing (since no Thopters are in play), so Leonardo deals D=3 damage and gains E=0 life. If it's the ninja turtle, the only option is Leonardo, the Balance. Activating it will give Leonardo lifelink, so Leonardo deals D=3 damage and gains E=3 life.</p>
+<p>(Leonardo, Leader in Blue is ruled out in two ways: first, since he has 2 power, it doesn't satisfy the tempted by the Ring constraint. Second, Sneak is not an activated ability, it is an alternate casting cost.)</p>
+<p>D must be 3, and E can be 0 or 3.</p>
+</li>
+<li>
+<p>Spongebob attack Leonardo, dealing F damage</p>
+<p>There is exactly one Spongebob card, but we must notice that Spongebob's first line of text affects himself, so he attacks for 6 damage despite being a 5/5.</p>
+<p>F must be 6.</p>
+</li>
+</ol>
+<p>Running all the options, we get</p>
+<p>2*2 + 2*3 + 6 - (2 or 3 or 5) - 2 - 2*(0 or 3)</p>
+<p>The different values are 12, 6, 11, 5, 9, 3. A1Z26 gives LFKEIC, which anagrams to <span class="solution-answer">FICKLE</span>.</p>
+
+    
+    
+    <h2 id="authors-notes">Author&rsquo;s Notes</h2>
+    <p>I considered making this a Slay the Spire puzzle, but haven't had much time to play it, and don't want to spoil myself on cards I haven't seen. This turned out to be an extra good idea, because the first early access balance patch dropped today, and could have broken the puzzle. In contrast, I know the MTG release calendar for the next few months and so was quite confident the puzzle would hold. (Although it's possible WotC could have shadowdropped another Spongebob Secret Lair, I wouldn't put it past them)</p>
+<p>Although I also considered making this a Dominion puzzle, I went with MTG because I wanted to do commentary on:</p>
+<ol>
+<li>The Fortnite-ification of Magic where there are now absurd crossovers possible.</li>
+<li>The complexity of these crossover cards, where I think there's significant difficulty in understanding these cards if they're your first entry to the game.</li>
+<li>The recent problem where there are multiple cards depicting the same character, and just saying "I play Aang" means incredibly little.</li>
+<li>The fact that Leonardo da Vinci and Leonardo the ninja turtle are now both in MTG.</li>
+</ol>
+<p>At construction time, I forgot about Avatar Aang, so the 4 color constraint was tacked on last minute.</p>
+<p>I built the options first, then ran a dictionary search to find formulas that gave a spellable word. Due to the small range of numbers possible, very few 6 letter words worked. Adding any more options would have made the puzzle either impossible to construct or take too long to construct.</p>
+    
+
+    
+    
+</main>
+
+
+    </div>
+    
+    <script>
+        const skipToMainLink = document.querySelector("a.skip-to-main");
+        const mainContentElement = document.getElementsByTagName("main")?.item(0) || document.querySelector("div.content");
+        if (skipToMainLink && mainContentElement) {
+            const mainContentAnchor = document.createElement("a");
+            const anchorId = "main-content-anchor"
+            mainContentAnchor.className = anchorId;
+            mainContentAnchor.id = anchorId;
+            skipToMainLink.href = `#${anchorId}`;
+            mainContentElement.parentNode.insertBefore(mainContentAnchor, mainContentElement);
+        }
+    </script>
+    <footer>
+        Powered by <a href="https://github.com/galacticpuzzlehunt/gph-site">gph-site</a>
+    </footer>
+</body>
+</html>

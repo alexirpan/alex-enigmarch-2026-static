@@ -1,0 +1,168 @@
+
+
+
+
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="format-detection" content="telephone=no">
+    
+<title>Solution: Day 8: MYSTERY</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=0.5">
+    <meta property="og:title" content="Alex's Enigmarch">
+    <meta property="og:description" content="Registration for this year's Alex&#x27;s Enigmarch is now open!">
+    <meta property="og:image" content="https://enigmarch.alexirpan.coFIXME">
+    <meta property="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <link rel="stylesheet" href="../static/css/skeleton.css">
+    <link rel="stylesheet" href="../static/css/base.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.touchswipe/1.6.19/jquery.touchSwipe.min.js"></script>
+    <script src="../jsi18n/index.html"></script>
+    <script src="../static/js/jquery.formset.js"></script>
+    <script src="../static/js/sorttable.js"></script>
+    <script src="../static/js/tray.js"></script>
+    <script src="../static/js/notify.js"></script>
+    <script src="../static/js/time.js"></script>
+    <link rel="icon" sizes="16x16 32x32 48x48 64x64" href="../static/images/favicon.ico" type="image/vnd.microsoft.icon">
+    
+<script>
+  /* FIXME */
+</script>
+
+</head>
+<body>
+    <a class="skip-to-main">Press enter to skip to main content.</a>
+    <nav class="top-navbar">
+        <span class="tray">
+            <div class="top-tabs">
+                <div class="top-team-actions">
+                    
+                    
+                </div>
+                <div class="site-nav">
+                    <a href="../index.html">
+                        Home
+                    </a>
+                    <a href="../about.html">
+                        About
+                    </a>
+                    
+                    
+                    <a class="selected-tab" href="../round/enigmarch.html">
+                        Puzzles
+                    </a>
+                    
+                    <a href="../teams.html">
+                        Teams
+                    </a>
+                    
+                    
+                    <a href="../wrapup.html">
+                        Wrap-Up
+                    </a>
+                    
+                </div>
+            </div>
+        </span>
+    </nav>
+    <script>
+    
+    
+    </script>
+    
+    <div class="top-more-actions">
+        
+<a href="../puzzle/day8.html" class="btn">Back to the puzzle</a>
+
+    </div>
+    <div class="content">
+        
+
+<style>
+h2 {
+    font-size: 2.5rem;
+    font-weight: normal;
+    font-style: italic;
+    margin-bottom: 2rem;
+}
+
+h4 {
+    font-size: 2rem;
+    font-weight: normal;
+    margin: 2rem 0;
+}
+</style>
+
+<h1>
+    Solution: Day 8: MYSTERY
+    <div class="solved-title-marker">Answer: <span class="solved-title-answer spoiler">EMBEZZLE</span></div>
+</h1>
+
+<main class="puzzle-main">
+    <h2 style="margin-top: 0">
+        Written by
+        
+Alex Irpan
+
+    </h2>
+
+    
+    <p>Start by noticing the inconsistency between Caroline's and Emily's testimony. Caroline claims she was in the kitchen at 9 PM, while Emily claims Caroline came from the study. This shows the liar is one of Caroline or Emily, and we can begin by filling in the guaranteed true info from
+Abigail, Bill, and David.</p>
+<p>Bill is with Abigail in the Study at 8 and in the dining room at 10. Based on his testimony, he is in the kitchen the remaining 3 hours.
+David is with Bill at midnight, which places him in the kitchen at midnight. From Bill's testimony, Caroline must also be there at midnight.
+This means the 11 PM visit is the alone visit, and the 9 PM visit is the Abigail + Bill visit.
+With Abigail's claim of visiting every unique room, this puts her in the living room at 11 PM.</p>
+<p><img style="max-width:100%" src="../static/solution_resources/day8/part1.png"></p>
+<p>Bill and Caroline were together in the kitchen exactly once, at midnight. But Caroline claims to have been in the kitchen at 9 PM. This would overlap with Bill a 2nd time, which can't happen. So Caroline must be the killer. She must visit the Bedroom at some point, and the only time window for this is 11 PM.
+From here we can finish the room assignments, ignoring Caroline's testimony.</p>
+<p>Caroline was in the Study at 9 PM as noted by Emily.
+Based on Emily's testimony, she visited the Dining Room twice, so every other hour must be a unique room.
+Emily's 9 PM and 11 PM locations need to be Study or Living Room in some order.
+David was with someone else at 9 PM, and that someone else has to be Emily. Since David never visited the Study, this forces Emily's 9 PM to Living Room.</p>
+<p>With this, David's 3 visits to the Dining Room need to be 8 PM, 10 PM, and 11 PM, since his location is now set for every other time. Here is the final solution.</p>
+<p><img style="max-width:100%" src="../static/solution_resources/day8/part2.png"></p>
+
+    
+    
+    <h2 id="authors-notes">Author&rsquo;s Notes</h2>
+    <p>The prompt made me think of a murder mystery, which led me to a Zebra / Einstein puzzle. Over the course of writing, I realized the plot of a murder mystery makes it much less of an Einstein puzzle than I expected it to be beforehand.</p>
+<p>This is my first time writing a Zebra puzzle of any kind. The deductions feel kind of basic as a consequence of that, but this was partly constrained by the storyline, where all clues were given by testimony. This made it hard for me to give global, omniscient information clues. The clue that the killer needs to visit the murder site was added to
+fix a uniqueness issue found in testsolving.</p>
+<p>I was worried that making the liar too hard to find would make the puzzle too unapproachable, so I leaned towards making that easy.
+I also didn't have an idea for extraction that I liked, so I decided to make the puzzle not have an extraction instead. Every alternative I thought of felt
+like it was tacked on and took away from the puzzle.
+Due to being busy on March 8, I did all the writing of this on March 9.</p>
+<p>After writing the story, I realized I forgot minor details like "who was the murder victim", "how were they murdered", and "why were they murdered", but didn't feel like figuring those out and decided to let it go.</p>
+    
+
+    
+    
+</main>
+
+
+    </div>
+    
+    <script>
+        const skipToMainLink = document.querySelector("a.skip-to-main");
+        const mainContentElement = document.getElementsByTagName("main")?.item(0) || document.querySelector("div.content");
+        if (skipToMainLink && mainContentElement) {
+            const mainContentAnchor = document.createElement("a");
+            const anchorId = "main-content-anchor"
+            mainContentAnchor.className = anchorId;
+            mainContentAnchor.id = anchorId;
+            skipToMainLink.href = `#${anchorId}`;
+            mainContentElement.parentNode.insertBefore(mainContentAnchor, mainContentElement);
+        }
+    </script>
+    <footer>
+        Powered by <a href="https://github.com/galacticpuzzlehunt/gph-site">gph-site</a>
+    </footer>
+</body>
+</html>
